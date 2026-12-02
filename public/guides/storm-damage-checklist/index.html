@@ -185,5 +185,6 @@ footer .flinks{display:flex;gap:16px;flex-wrap:wrap;margin-top:10px}footer .flin
   <div>We don't sell or share your information.<br>ClaimSheet is a documentation tool, not an appraisal service or public adjuster.<br>&copy; <span id="yr"></span> ClaimSheet</div>
 </div></footer>
 <script>{document.getElementById('yr').textContent=new Date().getFullYear()}</script>
+<script>try{var d=new Date().toISOString().slice(0,10);if(localStorage.getItem("cs_hit")!==d){localStorage.setItem("cs_hit",d);fetch("/api/hit",{cache:"no-store",keepalive:true}).catch(function(){})}}catch(e){}</script>
 </body>
 </html>

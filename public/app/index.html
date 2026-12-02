@@ -530,5 +530,6 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal();});
 load();
 }
 </script>
+<script>try{var d=new Date().toISOString().slice(0,10);if(localStorage.getItem("cs_hit")!==d){localStorage.setItem("cs_hit",d);fetch("/api/hit",{cache:"no-store",keepalive:true}).catch(function(){})}}catch(e){}</script>
 </body>
 </html>
