@@ -58,7 +58,7 @@
     + '.xp-phone b{font-size:14px}.xp-phone i{font-style:normal;font-size:10.5px;font-weight:700;color:#fff;background:#dc2626;padding:3px 7px;border-radius:999px}'
     + '.xp-phone .xp-btns{position:absolute;bottom:18px;display:flex;gap:26px}.xp-phone .xp-btns span{width:30px;height:30px;border-radius:50%;background:#ef4444}.xp-phone .xp-btns span+span{background:#22c55e}'
     + '.xp-ad.xp-box{min-height:250px}.xp-ad.xp-box .xp-body{max-width:none;align-content:end;padding:18px}.xp-ad.xp-box:after{background:linear-gradient(0deg,rgba(5,8,15,.95) 0%,rgba(5,8,15,.6) 55%,rgba(5,8,15,.1) 100%)}'
-    + '.xp-ad.xp-box .xp-phone{top:16px;bottom:auto;height:150px;width:96px;padding-top:18px;right:16px}.xp-ad.xp-box .xp-phone .xp-btns{bottom:14px;gap:18px}.xp-ad.xp-box .xp-phone .xp-btns span{width:24px;height:24px}'
+    + '.xp-ad.xp-box .xp-phone{top:12px;bottom:auto;height:96px;width:118px;padding-top:12px;right:14px;border-radius:18px}.xp-ad.xp-box .xp-phone b{font-size:12px}.xp-ad.xp-box .xp-phone i{font-size:9.5px}.xp-ad.xp-box .xp-phone .xp-btns{display:none}'
     + '.xp-ad.xp-mini{min-height:0;height:100%;border-radius:12px}.xp-ad.xp-mini .xp-body{max-width:none;padding:8px 12px;gap:2px}.xp-ad.xp-mini .xp-s,.xp-ad.xp-mini .xp-tag,.xp-ad.xp-mini .xp-brand,.xp-ad.xp-mini .xp-phone,.xp-ad.xp-mini .xp-adlabel{display:none}.xp-ad.xp-mini .xp-h{font-size:14px}.xp-ad.xp-mini .xp-cta{margin:0;padding:0;background:none;box-shadow:none;font-size:12px;color:var(--xp)}'
     + '.xp-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}'
     + '@media (max-width:560px){.xp-body{max-width:72%}.xp-ad.xp-dial .xp-body{max-width:60%}.xp-phone{width:100px;right:12px}.xp-h{font-size:20px}}';
