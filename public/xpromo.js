@@ -17,7 +17,7 @@
         { tag: 'Lightning', img: 'Lightning_NOAA.jpg', h: 'Lightning close by? Know first.', s: 'Lightning and storm alerts for the places you care about.', cta: 'Get alerts' },
         { tag: 'Hail', img: 'Hailstorm.jpg', h: 'Hail on the way?', s: 'See hail cores on live radar before they reach you.', cta: 'Check the radar' },
         { tag: 'Wildfire', img: 'Deerfire.jpg', h: 'Fires and smoke, on one map.', s: 'Track wildfires, smoke and air quality live.', cta: 'See the map' },
-        { tag: 'Hurricanes', img: 'Isolated_supercell_-_NOAA.jpg', h: 'Hurricane season? Be ready.', s: 'Live cones, tracks and spaghetti models in one app.', cta: 'Track storms' }
+        { tag: 'Hurricanes', img: 'Effects_of_Hurricane_Charley_from_FEMA_Photo_Library_7.jpg', h: 'Hurricane season? Be ready.', s: 'Live cones, tracks and spaghetti models in one app.', cta: 'Track storms' }
       ]
     },
     claimsheet: {
