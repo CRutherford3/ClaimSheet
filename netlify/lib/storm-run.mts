@@ -1,4 +1,4 @@
-import { fetchAlerts, loadState, merge, saveState, KINDS } from "./storm.mts"
+import { fetchAlerts, fetchOutlooks, loadState, merge, replacePrep, saveState, KINDS } from "./storm.mts"
 import { rotate, sync } from "./meta.mts"
 
 const states = () => (process.env.STORM_ADS_STATES || "").toUpperCase().split(/[\s,]+/).filter(Boolean)
@@ -10,6 +10,7 @@ export async function runOnce(now = Date.now()) {
   try {
     const found = await fetchAlerts(states())
     const changed = merge(s, found, now)
+    if (replacePrep(s, await fetchOutlooks(states(), now), now)) changed.add("prep_severe")
     // Also retry any kind whose areas exist but never made it to Facebook.
     for (const k of KINDS) if (s.areas.some((a) => a.kind === k) && !s.live[k]) changed.add(k)
     if (process.env.META_TOKEN && Object.keys(s.adsets).length) {

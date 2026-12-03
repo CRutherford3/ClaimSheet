@@ -21,7 +21,7 @@ const link = (ad: string) => `${SITE}/?utm_source=facebook&utm_medium=paid&utm_c
 // Ad pool. Each storm ad set shows ONE ad per day and rotates through its list,
 // alternating storm-specific ads with general ones. Images are files on
 // claimsheet.io (/ads/...) or real photos from Unsplash (free license, no credit needed).
-type Ad = { id: string; kinds: Kind[] | "all"; image: string; headline: string; text: string }
+export type Ad = { id: string; kinds: Kind[] | "all"; image: string; headline: string; text: string }
 const U = (id: string) => `https://images.unsplash.com/photo-${id}?w=1080&h=1080&fit=crop&q=85&fm=jpg`
 const ADJ = "Built by a former property claims adjuster."
 const PREP = [
@@ -80,6 +80,7 @@ export const ADS: Ad[] = [
 export function rotation(kind: Kind): string[] {
   const spec = ADS.filter((a) => a.kinds !== "all" && a.kinds.includes(kind)).map((a) => a.id)
   const gen = ADS.filter((a) => a.kinds === "all").map((a) => a.id)
+  if (!spec.length) return gen
   // Every other day is a storm-specific ad, so people in a storm area always see one soon.
   const out: string[] = []
   for (let i = 0; i < Math.max(gen.length, spec.length); i++) out.push(spec[i % spec.length], gen[i % gen.length])
@@ -88,7 +89,7 @@ export function rotation(kind: Kind): string[] {
 export const dayNumber = (now = Date.now()) => Math.floor((now - 5 * 3600_000) / 86_400_000) // days, Eastern time
 export const todaysAd = (kind: Kind, now = Date.now()) => { const r = rotation(kind); return r[dayNumber(now) % r.length] }
 
-const NAMES: Record<Kind, string> = { hail: "Hail", tornado: "Tornado", hurricane: "Hurricane" }
+const NAMES: Record<Kind, string> = { hail: "Hail", tornado: "Tornado", hurricane: "Hurricane", prep_severe: "Before severe storms", prep_tropical: "Before hurricanes" }
 const budget = () => Math.round((+(process.env.STORM_ADS_BUDGET || 10) || 10) * 100)
 
 function targeting(geo: unknown) {
