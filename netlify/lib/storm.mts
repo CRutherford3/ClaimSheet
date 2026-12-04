@@ -15,7 +15,7 @@ import { getStore } from "@netlify/blobs"
 //   META_TOKEN          system user token (set by Charles in the Netlify UI)
 //   META_AD_ACCOUNT     act_...
 //   META_PAGE_CLAIMSHEET  Facebook Page ID
-//   STORM_ADS_KEY       password for /api/storm-ads
+//   STORM_ADS_KEY       password for /api/storm-ads (sent in the x-storm-ads-key header, never the address)
 //   STORM_ADS_STATES    optional, like FL,GA. Leave out for every state.
 //   STORM_ADS_BUDGET    optional, dollars per ad set per day (default 10)
 

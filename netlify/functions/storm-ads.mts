@@ -5,20 +5,45 @@ import { runOnce } from "../lib/storm-run.mts"
 import { postState, postToday, POSTS } from "../lib/posts.mts"
 
 // Status page for the storm ads, protected by STORM_ADS_KEY.
-//   Sign in once at /api/storm-ads?key=...  It sets a 30-day cookie and redirects to plain
-//   /api/storm-ads, so the password never stays in the address bar, history or logs.
+//   The password is only accepted in the "x-storm-ads-key" request header, never in the web address,
+//   so it can't end up in Netlify's logs, browser history or a Referer sent to other sites.
+//   In a browser: open /api/storm-ads, type the password in the sign-in box. The page sends it in the
+//   header and gets a 30-day cookie back. From a script:
+//     curl -X POST -H "x-storm-ads-key: PASSWORD" -d action=run https://claimsheet.io/api/storm-ads
 //   Actions are buttons that POST a form (action = run | off | post | post-force | setup):
 //   run = check the weather now, off = pause every storm ad set, post = today's Page post,
 //   setup = create the Facebook campaign, ad sets and ads (one time).
 // Changing STORM_ADS_KEY signs everyone out.
 const PATH = "/api/storm-ads"
 const COOKIE = "storm_ads"
+const HEADER = "x-storm-ads-key"
 const SECURITY = { "referrer-policy": "no-referrer", "cache-control": "no-store", "x-robots-tag": "noindex" }
 
 const sha256 = async (s: string) =>
   Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(s))), (b) => b.toString(16).padStart(2, "0")).join("")
 
+// Compare by hashing both sides first, so the check takes the same time however much of the password matches.
+const same = async (a: string, b: string) => {
+  const [x, y] = await Promise.all([sha256(`cmp:${a}`), sha256(`cmp:${b}`)])
+  let d = 0
+  for (let i = 0; i < x.length; i++) d |= x.charCodeAt(i) ^ y.charCodeAt(i)
+  return d === 0
+}
+
 const notFound = () => new Response("Not found", { status: 404, headers: SECURITY })
+
+const signInPage = () => new Response(`<!doctype html><meta charset=utf-8><meta name=robots content=noindex><meta name=viewport content="width=device-width,initial-scale=1">
+<title>Storm ads</title><style>body{font:15px system-ui;max-width:420px;margin:60px auto;padding:0 16px;color:#141821}input,button{font:inherit;padding:8px;width:100%;box-sizing:border-box;margin-top:8px}#e{color:#b00020}</style>
+<h1>Storm ads sign-in</h1>
+<form id=f><input id=k type=password autocomplete=current-password placeholder=Password required autofocus><button>Sign in</button></form><p id=e></p>
+<script>
+document.getElementById("f").onsubmit = async (ev) => {
+  ev.preventDefault()
+  const r = await fetch(${JSON.stringify(PATH)}, { method: "POST", headers: { ${JSON.stringify(HEADER)}: document.getElementById("k").value }, credentials: "same-origin" })
+  if (r.ok) location.replace(${JSON.stringify(PATH)})
+  else document.getElementById("e").textContent = "Wrong password."
+}
+</script>`, { status: 401, headers: { ...SECURITY, "content-type": "text/html; charset=utf-8" } })
 
 export default async (req: Request) => {
   const url = new URL(req.url)
@@ -26,21 +51,26 @@ export default async (req: Request) => {
   if (!key) return notFound()
   const token = await sha256(`storm-ads:${key}`)
 
-  // Sign in: check the key from the address, set the cookie, and send them to the clean address.
-  if (url.searchParams.has("key")) {
-    if (url.searchParams.get("key") !== key) return notFound()
-    return new Response(null, {
-      status: 303,
-      headers: {
-        ...SECURITY,
-        location: PATH,
-        "set-cookie": `${COOKIE}=${token}; Path=${PATH}; Max-Age=2592000; HttpOnly; Secure; SameSite=Strict`,
-      },
-    })
+  // The old ?key=... sign-in is gone. Refuse any request that still carries it, without checking it.
+  if (url.searchParams.has("key")) return notFound()
+
+  // Password in the header: a sign-in from the browser box (no action, gets a cookie) or a script call (has an action).
+  const sent = req.headers.get(HEADER)
+  let headerOk = false
+  if (sent !== null) {
+    if (!(await same(sent, key))) return new Response("Wrong password", { status: 401, headers: SECURITY })
+    headerOk = true
+    const isForm = (req.headers.get("content-type") || "").includes("form")
+    if (req.method === "POST" && !isForm) {
+      return new Response(null, {
+        status: 204,
+        headers: { ...SECURITY, "set-cookie": `${COOKIE}=${token}; Path=${PATH}; Max-Age=2592000; HttpOnly; Secure; SameSite=Strict` },
+      })
+    }
   }
 
   const cookie = (req.headers.get("cookie") || "").split(/;\s*/).find((c) => c.startsWith(`${COOKIE}=`))
-  if (cookie?.slice(COOKIE.length + 1) !== token) return notFound()
+  if (!headerOk && !(cookie && (await same(cookie.slice(COOKIE.length + 1), token)))) return signInPage()
 
   // Actions only run from a POSTed form. The SameSite=Strict cookie means other sites can't trigger them.
   const action = req.method === "POST" ? String((await req.formData()).get("action") || "") : ""
