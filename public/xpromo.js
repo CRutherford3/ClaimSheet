@@ -36,7 +36,7 @@
       ]
     },
     dialcheck: {
-      url: 'https://dialcheck.io/', name: 'DialCheck', color: '#f2a516',
+      url: 'https://dialcheck.io/', name: 'DialCheck', color: '#0E9F6E',
       items: [
         { tag: 'Number lookup', h: 'Who keeps calling you?', s: 'Look up any number. See spam reports first.', cta: 'Check a number', caller: 'Unknown', label: 'Spam Risk' },
         { tag: 'Scam alert', h: 'Spam or legit? Check it.', s: 'Thousands of scam and robocall numbers reported.', cta: 'Look it up', caller: '(478) 555-0193', label: 'Possible Scam' },
