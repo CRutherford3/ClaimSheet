@@ -2,6 +2,7 @@ import type { Config } from "@netlify/functions"
 import { loadState, saveState, KINDS, HOLD } from "../lib/storm.mts"
 import { setup, sync } from "../lib/meta.mts"
 import { runOnce } from "../lib/storm-run.mts"
+import { postStory, storyState } from "../lib/stories.mts"
 import { postState, postRound, poolSizes, BRANDS } from "../lib/posts.mts"
 
 // Status page for the storm ads, protected by STORM_ADS_KEY.
@@ -100,12 +101,14 @@ export default async (req: Request) => {
       notes.push("All storm ad sets paused and areas cleared.")
     }
     if (action === "post" || action === "post-force") { const lines = await postRound(action === "post" ? "now" : "force", Date.now(), onlyBrand); lines.forEach((l) => console.log("page post:", l)); notes.push(...lines) }
+    if (action === "story" || action === "story-force") { try { notes.push(await postStory(Date.now(), action === "story-force")) } catch (e: any) { notes.push(`Stories error: ${e.message}`) } }
     if (action === "run") notes.push(...(await runOnce()).lines, "Checked the weather.")
   } catch (e: any) {
     notes.push(`Error: ${e.message}`)
   }
   const s = await loadState()
   const ps = await postState()
+  const ss = await storyState()
   const fmt = (t?: number) => (t ? new Date(t).toLocaleString("en-US", { timeZone: "America/New_York" }) : "never")
   const esc = (x: string) => x.replace(/[&<>]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" })[c]!)
   const btn = (act: string, label: string, ask?: string) =>
@@ -126,6 +129,9 @@ ${notes.length ? `<div class=n>${notes.map(esc).join("<br>")}</div>` : ""}
 <ul>${BRANDS.map((b) => `<li>${b}: ${ps.brands[b]?.count || 0} posted · ${poolSizes()[b]} images in rotation · last: ${ps.brands[b]?.lastId || "none"} ${fmt(ps.brands[b]?.lastAt)}</li>`).join("")}</ul>
 <p>${btn("post", "Post the next one now")} (skips a Page that posted in the last 90 minutes)</p>
 <pre>${esc(ps.log.slice().reverse().join("\n")) || "No posts yet."}</pre>
+<h2>DialCheck Stories and Reels <small>weekdays, Dec 4 to Jan 4 · ${ss.stories} stories, ${ss.reels} reels</small></h2>
+<p>${btn("story", "Post today's Story now")}</p>
+<pre>${esc(ss.log.slice().reverse().join("\n")) || "None yet."}</pre>
 ${rows}<h2>Log</h2><pre>${esc(s.log.slice().reverse().join("\n")) || "Nothing yet."}</pre>
 ${refresh ? `<form id=more method=post action="${PATH}"><input type=hidden name=action value=setup></form><script>setTimeout(()=>document.getElementById("more").submit(),2000)</script>` : ""}`
   return new Response(html, { headers: { ...SECURITY, "content-type": "text/html; charset=utf-8" } })

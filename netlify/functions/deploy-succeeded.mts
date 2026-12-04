@@ -20,6 +20,14 @@ export const handler = async (event: { body?: string }) => {
       });
       console.log("Post now:", r.status);
     }
+    if (/\[story now\]/i.test(title) && process.env.STORM_ADS_KEY && process.env.META_TOKEN) {
+      const r = await fetch("https://claimsheet.io/api/storm-ads", {
+        method: "POST",
+        headers: { "x-storm-ads-key": process.env.STORM_ADS_KEY, "content-type": "application/x-www-form-urlencoded" },
+        body: "action=story",
+      });
+      console.log("Story now:", r.status);
+    }
   } catch (e) {
     console.log("Post now failed:", e);
   }
