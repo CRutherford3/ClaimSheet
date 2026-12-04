@@ -16,7 +16,7 @@ const PAGE_ENV: Record<Brand, string> = {
 export const BRANDS = Object.keys(PAGE_ENV) as Brand[]
 // An image can name its own caption (an index into captions) when the picture is about one topic.
 // Images without one get a random caption from "generic", or from all captions if that isn't set.
-const data = DATA as Record<Brand, { name: string; link: string; images: { id: string; image: string; caption?: number }[]; captions: string[]; generic?: number[] }>
+const data = DATA as Record<Brand, { name: string; link: string; images: { id: string; image: string; caption?: number }[]; captions: string[]; generic?: number[]; first?: string[] }>
 
 // Five posting times a day (Eastern): about 8 AM, 11 AM, 1 PM, 4 PM and 7 PM.
 // Each Page skips 0 to 2 of them per day, so it lands on 3 to 5 posts.
@@ -48,9 +48,12 @@ function shuffled(len: number, seed: number) {
 }
 export function randomPostFor(brand: Brand, k: number) {
   const d = data[brand]
-  const len = d.images.length, lap = Math.floor(k / len)
+  // "first" lists image IDs to post before the shuffled rotation starts.
+  const first = (d.first || []).map((id) => d.images.find((i) => i.id === id)).filter(Boolean) as typeof d.images
+  const r = k - first.length
+  const len = d.images.length, lap = Math.floor(Math.max(r, 0) / len)
   const order = shuffled(len, lap * 977 + BRANDS.indexOf(brand) + 1)
-  const img = d.images[order[k % len]]
+  const img = r < 0 ? first[k] : d.images[order[r % len]]
   const pool = d.generic?.length ? d.generic : d.captions.map((_, i) => i)
   const caption = d.captions[img.caption ?? pool[hash(k * 37 + 5) % pool.length]]
   return { id: img.id, image: img.image, message: `${caption}\n\n${d.link}` }
