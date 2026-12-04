@@ -3,7 +3,22 @@
 const KEY = "e00c369f57e41915c1a0352a92f056ef";
 const URLS = ["https://claimsheet.io/flood-claims/", "https://claimsheet.io/", "https://claimsheet.io/claim-tips/", "https://claimsheet.io/app/", "https://claimsheet.io/contact/", "https://claimsheet.io/privacy/", "https://claimsheet.io/terms/", "https://claimsheet.io/refunds/", "https://claimsheet.io/guides/", "https://claimsheet.io/guides/house-fire-contents-claim/", "https://claimsheet.io/guides/contents-depreciation/", "https://claimsheet.io/guides/water-damage-claim/", "https://claimsheet.io/guides/storm-damage-checklist/", "https://claimsheet.io/guides/home-inventory-guide/", "https://claimsheet.io/guides/contents-claim-mistakes/"];
 
-export const handler = async () => {
+export const handler = async (event: { body?: string }) => {
+  // A deploy whose commit message contains "[post now]" sends out the next Facebook post
+  // on every Page right away, instead of waiting for the next scheduled time.
+  try {
+    const title = String(JSON.parse(event?.body || "{}")?.payload?.title || "")
+    if (/\[post now\]/i.test(title) && process.env.STORM_ADS_KEY && process.env.META_TOKEN) {
+      const r = await fetch("https://claimsheet.io/api/storm-ads", {
+        method: "POST",
+        headers: { "x-storm-ads-key": process.env.STORM_ADS_KEY, "content-type": "application/x-www-form-urlencoded" },
+        body: "action=post",
+      });
+      console.log("Post now:", r.status);
+    }
+  } catch (e) {
+    console.log("Post now failed:", e);
+  }
   try {
     const res = await fetch("https://api.indexnow.org/indexnow", {
       method: "POST",

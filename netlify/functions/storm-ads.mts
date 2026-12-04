@@ -2,7 +2,7 @@ import type { Config } from "@netlify/functions"
 import { loadState, saveState, KINDS, HOLD } from "../lib/storm.mts"
 import { setup, sync } from "../lib/meta.mts"
 import { runOnce } from "../lib/storm-run.mts"
-import { postState, postToday, POSTS } from "../lib/posts.mts"
+import { postState, postRound, poolSizes, BRANDS } from "../lib/posts.mts"
 
 // Status page for the storm ads, protected by STORM_ADS_KEY.
 //   The password is only accepted in the "x-storm-ads-key" request header, never in the web address,
@@ -11,7 +11,8 @@ import { postState, postToday, POSTS } from "../lib/posts.mts"
 //   header and gets a 30-day cookie back. From a script:
 //     curl -X POST -H "x-storm-ads-key: PASSWORD" -d action=run https://claimsheet.io/api/storm-ads
 //   Actions are buttons that POST a form (action = run | off | post | post-force | setup):
-//   run = check the weather now, off = pause every storm ad set, post = today's Page post,
+//   run = check the weather now, off = pause every storm ad set,
+//   post = next Page post on every Page that hasn't posted in 90 minutes, post-force = post on every Page now,
 //   setup = create the Facebook campaign, ad sets and ads (one time).
 // Changing STORM_ADS_KEY signs everyone out.
 const PATH = "/api/storm-ads"
@@ -96,7 +97,7 @@ export default async (req: Request) => {
       await saveState(s)
       notes.push("All storm ad sets paused and areas cleared.")
     }
-    if (action === "post" || action === "post-force") notes.push(await postToday(Date.now(), action === "post-force"))
+    if (action === "post" || action === "post-force") notes.push(...(await postRound(action === "post" ? "now" : "force")))
     if (action === "run") notes.push(...(await runOnce()).lines, "Checked the weather.")
   } catch (e: any) {
     notes.push(`Error: ${e.message}`)
@@ -119,8 +120,9 @@ export default async (req: Request) => {
 ${notes.length ? `<div class=n>${notes.map(esc).join("<br>")}</div>` : ""}
 <p>Last weather check: ${fmt(s.lastRun)}. States: ${esc(process.env.STORM_ADS_STATES || "all")}. Budget: $${process.env.STORM_ADS_BUDGET || 10} per storm type per day while on.${s.lastError ? `<br><b>Last error:</b> ${esc(s.lastError)}` : ""}</p>
 <p>${btn("run", "Check weather now")} · ${btn("off", "Pause everything", "Pause all storm ads?")}</p>
-<h2>Daily Page post <small>${process.env.PAGE_POSTS === "off" ? "OFF" : "on"} · ${ps.count} posted · ${POSTS.length} in rotation · last: ${ps.lastId || "none"}</small></h2>
-<p>${btn("post", "Post today's item now")} (skips if today's already went out)</p>
+<h2>Facebook Page posts <small>${process.env.PAGE_POSTS === "off" ? "OFF" : "on"} · 3 to 5 a day per Page</small></h2>
+<ul>${BRANDS.map((b) => `<li>${b}: ${ps.brands[b]?.count || 0} posted · ${poolSizes()[b]} images in rotation · last: ${ps.brands[b]?.lastId || "none"} ${fmt(ps.brands[b]?.lastAt)}</li>`).join("")}</ul>
+<p>${btn("post", "Post the next one now")} (skips a Page that posted in the last 90 minutes)</p>
 <pre>${esc(ps.log.slice().reverse().join("\n")) || "No posts yet."}</pre>
 ${rows}<h2>Log</h2><pre>${esc(s.log.slice().reverse().join("\n")) || "Nothing yet."}</pre>
 ${refresh ? `<form id=more method=post action="${PATH}"><input type=hidden name=action value=setup></form><script>setTimeout(()=>document.getElementById("more").submit(),2000)</script>` : ""}`

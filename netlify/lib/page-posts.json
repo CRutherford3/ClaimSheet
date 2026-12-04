@@ -1,0 +1,725 @@
+{
+ "claimsheet": {
+  "name": "ClaimSheet",
+  "link": "https://claimsheet.io/?utm_source=facebook&utm_medium=social&utm_campaign=page",
+  "images": [
+   {
+    "id": "claimsheet-01a",
+    "image": "https://claimsheet.io/ads/fb/claimsheet-01a.jpg",
+    "headline": "Know what you own before you need to."
+   },
+   {
+    "id": "claimsheet-02a",
+    "image": "https://claimsheet.io/ads/fb/claimsheet-02a.jpg",
+    "headline": "Could you list everything you own from memory?"
+   },
+   {
+    "id": "claimsheet-03a",
+    "image": "https://claimsheet.io/ads/fb/claimsheet-03a.jpg",
+    "headline": "Storm season comes back every year."
+   },
+   {
+    "id": "claimsheet-04a",
+    "image": "https://claimsheet.io/ads/fb/claimsheet-04a.jpg",
+    "headline": "Your claim list, done before the storm."
+   },
+   {
+    "id": "claimsheet-05a",
+    "image": "https://claimsheet.io/ads/fb/claimsheet-05a.jpg",
+    "headline": "20 minutes now saves hours later."
+   },
+   {
+    "id": "hail-1",
+    "image": "https://claimsheet.io/ads/hail-1.jpg",
+    "headline": ""
+   },
+   {
+    "id": "claimsheet-06a",
+    "image": "https://claimsheet.io/ads/fb/claimsheet-06a.jpg",
+    "headline": "Built by a former claims adjuster."
+   },
+   {
+    "id": "claimsheet-07a",
+    "image": "https://claimsheet.io/ads/fb/claimsheet-07a.jpg",
+    "headline": "What it was. What it cost. How old it was."
+   },
+   {
+    "id": "claimsheet-08a",
+    "image": "https://claimsheet.io/ads/fb/claimsheet-08a.jpg",
+    "headline": "Photos first. Cleanup second."
+   },
+   {
+    "id": "claimsheet-09a",
+    "image": "https://claimsheet.io/ads/fb/claimsheet-09a.jpg",
+    "headline": "Don't leave items off your claim."
+   },
+   {
+    "id": "claimsheet-10a",
+    "image": "https://claimsheet.io/ads/fb/claimsheet-10a.jpg",
+    "headline": "Room by room. Item by item."
+   },
+   {
+    "id": "claimsheet-11a",
+    "image": "https://claimsheet.io/ads/fb/claimsheet-11a.jpg",
+    "headline": "The calm before the claim."
+   },
+   {
+    "id": "tornado-1",
+    "image": "https://claimsheet.io/ads/tornado-1.jpg",
+    "headline": ""
+   },
+   {
+    "id": "claimsheet-12a",
+    "image": "https://claimsheet.io/ads/fb/claimsheet-12a.jpg",
+    "headline": "Your adjuster will ask for a list."
+   },
+   {
+    "id": "claimsheet-13a",
+    "image": "https://claimsheet.io/ads/fb/claimsheet-13a.jpg",
+    "headline": "Snap a photo. We fill in the details."
+   },
+   {
+    "id": "claimsheet-14a",
+    "image": "https://claimsheet.io/ads/fb/claimsheet-14a.jpg",
+    "headline": "A PDF and Excel file, ready to send."
+   },
+   {
+    "id": "claimsheet-15a",
+    "image": "https://claimsheet.io/ads/fb/claimsheet-15a.jpg",
+    "headline": "Make your home inventory this weekend."
+   },
+   {
+    "id": "claimsheet-16a",
+    "image": "https://claimsheet.io/ads/fb/claimsheet-16a.jpg",
+    "headline": "Peace of mind fits in your pocket."
+   },
+   {
+    "id": "claimsheet-17a",
+    "image": "https://claimsheet.io/ads/fb/claimsheet-17a.jpg",
+    "headline": "Moving? Make your inventory while you pack."
+   },
+   {
+    "id": "hurricane-1",
+    "image": "https://claimsheet.io/ads/hurricane-1.jpg",
+    "headline": ""
+   },
+   {
+    "id": "claimsheet-18a",
+    "image": "https://claimsheet.io/ads/fb/claimsheet-18a.jpg",
+    "headline": "New home? Start your list on day one."
+   },
+   {
+    "id": "claimsheet-19a",
+    "image": "https://claimsheet.io/ads/fb/claimsheet-19a.jpg",
+    "headline": "Every item counts."
+   },
+   {
+    "id": "claimsheet-20a",
+    "image": "https://claimsheet.io/ads/fb/claimsheet-20a.jpg",
+    "headline": "Hope for the best. List it anyway."
+   },
+   {
+    "id": "claimsheet-01b",
+    "image": "https://claimsheet.io/ads/fb/claimsheet-01b.jpg",
+    "headline": "Know what you own before you need to."
+   },
+   {
+    "id": "claimsheet-02b",
+    "image": "https://claimsheet.io/ads/fb/claimsheet-02b.jpg",
+    "headline": "Could you list everything you own from memory?"
+   },
+   {
+    "id": "claimsheet-03b",
+    "image": "https://claimsheet.io/ads/fb/claimsheet-03b.jpg",
+    "headline": "Storm season comes back every year."
+   },
+   {
+    "id": "hail-2",
+    "image": "https://claimsheet.io/ads/hail-2.jpg",
+    "headline": ""
+   },
+   {
+    "id": "claimsheet-04b",
+    "image": "https://claimsheet.io/ads/fb/claimsheet-04b.jpg",
+    "headline": "Your claim list, done before the storm."
+   },
+   {
+    "id": "claimsheet-05b",
+    "image": "https://claimsheet.io/ads/fb/claimsheet-05b.jpg",
+    "headline": "20 minutes now saves hours later."
+   },
+   {
+    "id": "claimsheet-06b",
+    "image": "https://claimsheet.io/ads/fb/claimsheet-06b.jpg",
+    "headline": "Built by a former claims adjuster."
+   },
+   {
+    "id": "claimsheet-07b",
+    "image": "https://claimsheet.io/ads/fb/claimsheet-07b.jpg",
+    "headline": "What it was. What it cost. How old it was."
+   },
+   {
+    "id": "claimsheet-08b",
+    "image": "https://claimsheet.io/ads/fb/claimsheet-08b.jpg",
+    "headline": "Photos first. Cleanup second."
+   },
+   {
+    "id": "claimsheet-09b",
+    "image": "https://claimsheet.io/ads/fb/claimsheet-09b.jpg",
+    "headline": "Don't leave items off your claim."
+   },
+   {
+    "id": "tornado-2",
+    "image": "https://claimsheet.io/ads/tornado-2.jpg",
+    "headline": ""
+   },
+   {
+    "id": "claimsheet-10b",
+    "image": "https://claimsheet.io/ads/fb/claimsheet-10b.jpg",
+    "headline": "Room by room. Item by item."
+   },
+   {
+    "id": "claimsheet-11b",
+    "image": "https://claimsheet.io/ads/fb/claimsheet-11b.jpg",
+    "headline": "The calm before the claim."
+   },
+   {
+    "id": "claimsheet-12b",
+    "image": "https://claimsheet.io/ads/fb/claimsheet-12b.jpg",
+    "headline": "Your adjuster will ask for a list."
+   },
+   {
+    "id": "claimsheet-13b",
+    "image": "https://claimsheet.io/ads/fb/claimsheet-13b.jpg",
+    "headline": "Snap a photo. We fill in the details."
+   },
+   {
+    "id": "claimsheet-14b",
+    "image": "https://claimsheet.io/ads/fb/claimsheet-14b.jpg",
+    "headline": "A PDF and Excel file, ready to send."
+   },
+   {
+    "id": "claimsheet-15b",
+    "image": "https://claimsheet.io/ads/fb/claimsheet-15b.jpg",
+    "headline": "Make your home inventory this weekend."
+   },
+   {
+    "id": "hurricane-2",
+    "image": "https://claimsheet.io/ads/hurricane-2.jpg",
+    "headline": ""
+   },
+   {
+    "id": "claimsheet-16b",
+    "image": "https://claimsheet.io/ads/fb/claimsheet-16b.jpg",
+    "headline": "Peace of mind fits in your pocket."
+   },
+   {
+    "id": "claimsheet-17b",
+    "image": "https://claimsheet.io/ads/fb/claimsheet-17b.jpg",
+    "headline": "Moving? Make your inventory while you pack."
+   },
+   {
+    "id": "claimsheet-18b",
+    "image": "https://claimsheet.io/ads/fb/claimsheet-18b.jpg",
+    "headline": "New home? Start your list on day one."
+   },
+   {
+    "id": "claimsheet-19b",
+    "image": "https://claimsheet.io/ads/fb/claimsheet-19b.jpg",
+    "headline": "Every item counts."
+   },
+   {
+    "id": "claimsheet-20b",
+    "image": "https://claimsheet.io/ads/fb/claimsheet-20b.jpg",
+    "headline": "Hope for the best. List it anyway."
+   }
+  ],
+  "captions": [
+   "Most people can't remember half of what's in their home after a loss. Take 20 minutes, walk room by room with ClaimSheet, and save a list of what you own.",
+   "Tip from a former adjuster: after any storm, take photos of the damage before you clean up, and write down what was ruined while you still remember it.",
+   "Your adjuster needs three things for every item: what it was, what it cost, and how old it was. ClaimSheet asks for exactly that.",
+   "The contents list is the part of a claim that takes the longest. ClaimSheet breaks it into one room at a time so it never feels like too much.",
+   "Don't forget the closets, the cabinets, the garage and the attic. Those are the items that get left off claims the most.",
+   "Snap a photo of an item and ClaimSheet fills in what it is, the brand and a price. You just check it and move on.",
+   "When you finish, ClaimSheet gives you a PDF and an Excel file you can send straight to your insurance company.",
+   "A home inventory is one of those things you never think about until you need it. Do it now while nothing's wrong.",
+   "Hurricane tip: before anything goes to the curb, take a photo of it. Once it's gone, it's a lot harder to prove you had it.",
+   "Hail damage can let water in, and the things inside count on your claim too. Keep a list of what you own.",
+   "Renters, this is for you too. Renters insurance covers your stuff, and a list makes the claim go a lot smoother.",
+   "Fire takes everything at once. A saved inventory means you're not trying to rebuild your whole home from memory.",
+   "Moving soon? You're already touching everything you own. Add it to ClaimSheet as you pack.",
+   "Just bought a house? Start your inventory while you unpack. It's the easiest time you'll ever have to do it.",
+   "Flooded? Document everything before cleanup, and check your policy. Flood damage usually needs separate flood coverage.",
+   "Receipts are great, but photos work too. Take a quick picture of each room and the big items in it.",
+   "Small items add up fast. Kitchen gadgets, tools and clothes can be thousands of dollars on a claim.",
+   "I built ClaimSheet after years of working property claims. This is the list I always wished people had ready.",
+   "Your list stays on your phone until you need it. Add to it any time you buy something new.",
+   "Electronics, furniture, appliances, jewelry. Start with the big stuff and fill in the rest over time.",
+   "Storm season is coming back around. Get your home inventory done while the sky is clear.",
+   "Already had a loss? It's not too late. ClaimSheet helps you build your list after the fact, room by room.",
+   "Share this with someone who just bought their first home. They'll thank you later."
+  ]
+ },
+ "doppleriq": {
+  "name": "DopplerIQ",
+  "link": "https://doppleriq.app/?utm_source=facebook&utm_medium=social&utm_campaign=page",
+  "images": [
+   {
+    "id": "doppleriq-01a",
+    "image": "https://claimsheet.io/ads/fb/doppleriq-01a.jpg",
+    "headline": "Pretty sky today. Will it last?"
+   },
+   {
+    "id": "doppleriq-02a",
+    "image": "https://claimsheet.io/ads/fb/doppleriq-02a.jpg",
+    "headline": "Sunset now. Storms later?"
+   },
+   {
+    "id": "doppleriq-03a",
+    "image": "https://claimsheet.io/ads/fb/doppleriq-03a.jpg",
+    "headline": "Know before the storm does."
+   },
+   {
+    "id": "doppleriq-04a",
+    "image": "https://claimsheet.io/ads/fb/doppleriq-04a.jpg",
+    "headline": "Plan your weekend around the weather."
+   },
+   {
+    "id": "doppleriq-05a",
+    "image": "https://claimsheet.io/ads/fb/doppleriq-05a.jpg",
+    "headline": "Lightning close by? Know first."
+   },
+   {
+    "id": "doppleriq-06a",
+    "image": "https://claimsheet.io/ads/fb/doppleriq-06a.jpg",
+    "headline": "Radar that keeps up with the storm."
+   },
+   {
+    "id": "doppleriq-07a",
+    "image": "https://claimsheet.io/ads/fb/doppleriq-07a.jpg",
+    "headline": "Hurricane season? Be ready."
+   },
+   {
+    "id": "doppleriq-08a",
+    "image": "https://claimsheet.io/ads/fb/doppleriq-08a.jpg",
+    "headline": "Seconds matter. Get the warning."
+   },
+   {
+    "id": "doppleriq-09a",
+    "image": "https://claimsheet.io/ads/fb/doppleriq-09a.jpg",
+    "headline": "Hail on the way?"
+   },
+   {
+    "id": "doppleriq-10a",
+    "image": "https://claimsheet.io/ads/fb/doppleriq-10a.jpg",
+    "headline": "Every radar loop in one place."
+   },
+   {
+    "id": "doppleriq-11a",
+    "image": "https://claimsheet.io/ads/fb/doppleriq-11a.jpg",
+    "headline": "Road trip? Check the sky first."
+   },
+   {
+    "id": "doppleriq-12a",
+    "image": "https://claimsheet.io/ads/fb/doppleriq-12a.jpg",
+    "headline": "Cold snap coming?"
+   },
+   {
+    "id": "doppleriq-13a",
+    "image": "https://claimsheet.io/ads/fb/doppleriq-13a.jpg",
+    "headline": "Will it rain on your plans?"
+   },
+   {
+    "id": "doppleriq-14a",
+    "image": "https://claimsheet.io/ads/fb/doppleriq-14a.jpg",
+    "headline": "Watch storms build in real time."
+   },
+   {
+    "id": "doppleriq-15a",
+    "image": "https://claimsheet.io/ads/fb/doppleriq-15a.jpg",
+    "headline": "Clear skies today. Stay ready anyway."
+   },
+   {
+    "id": "doppleriq-16a",
+    "image": "https://claimsheet.io/ads/fb/doppleriq-16a.jpg",
+    "headline": "The radar the pros use."
+   },
+   {
+    "id": "doppleriq-17a",
+    "image": "https://claimsheet.io/ads/fb/doppleriq-17a.jpg",
+    "headline": "Beach day or rain day?"
+   },
+   {
+    "id": "doppleriq-18a",
+    "image": "https://claimsheet.io/ads/fb/doppleriq-18a.jpg",
+    "headline": "Out on the water?"
+   },
+   {
+    "id": "doppleriq-19a",
+    "image": "https://claimsheet.io/ads/fb/doppleriq-19a.jpg",
+    "headline": "Check the sky before you go."
+   },
+   {
+    "id": "doppleriq-20a",
+    "image": "https://claimsheet.io/ads/fb/doppleriq-20a.jpg",
+    "headline": "Weather changes fast."
+   },
+   {
+    "id": "doppleriq-01b",
+    "image": "https://claimsheet.io/ads/fb/doppleriq-01b.jpg",
+    "headline": "Pretty sky today. Will it last?"
+   },
+   {
+    "id": "doppleriq-02b",
+    "image": "https://claimsheet.io/ads/fb/doppleriq-02b.jpg",
+    "headline": "Sunset now. Storms later?"
+   },
+   {
+    "id": "doppleriq-03b",
+    "image": "https://claimsheet.io/ads/fb/doppleriq-03b.jpg",
+    "headline": "Know before the storm does."
+   },
+   {
+    "id": "doppleriq-04b",
+    "image": "https://claimsheet.io/ads/fb/doppleriq-04b.jpg",
+    "headline": "Plan your weekend around the weather."
+   },
+   {
+    "id": "doppleriq-05b",
+    "image": "https://claimsheet.io/ads/fb/doppleriq-05b.jpg",
+    "headline": "Lightning close by? Know first."
+   },
+   {
+    "id": "doppleriq-06b",
+    "image": "https://claimsheet.io/ads/fb/doppleriq-06b.jpg",
+    "headline": "Radar that keeps up with the storm."
+   },
+   {
+    "id": "doppleriq-07b",
+    "image": "https://claimsheet.io/ads/fb/doppleriq-07b.jpg",
+    "headline": "Hurricane season? Be ready."
+   },
+   {
+    "id": "doppleriq-08b",
+    "image": "https://claimsheet.io/ads/fb/doppleriq-08b.jpg",
+    "headline": "Seconds matter. Get the warning."
+   },
+   {
+    "id": "doppleriq-09b",
+    "image": "https://claimsheet.io/ads/fb/doppleriq-09b.jpg",
+    "headline": "Hail on the way?"
+   },
+   {
+    "id": "doppleriq-10b",
+    "image": "https://claimsheet.io/ads/fb/doppleriq-10b.jpg",
+    "headline": "Every radar loop in one place."
+   },
+   {
+    "id": "doppleriq-11b",
+    "image": "https://claimsheet.io/ads/fb/doppleriq-11b.jpg",
+    "headline": "Road trip? Check the sky first."
+   },
+   {
+    "id": "doppleriq-12b",
+    "image": "https://claimsheet.io/ads/fb/doppleriq-12b.jpg",
+    "headline": "Cold snap coming?"
+   },
+   {
+    "id": "doppleriq-13b",
+    "image": "https://claimsheet.io/ads/fb/doppleriq-13b.jpg",
+    "headline": "Will it rain on your plans?"
+   },
+   {
+    "id": "doppleriq-14b",
+    "image": "https://claimsheet.io/ads/fb/doppleriq-14b.jpg",
+    "headline": "Watch storms build in real time."
+   },
+   {
+    "id": "doppleriq-15b",
+    "image": "https://claimsheet.io/ads/fb/doppleriq-15b.jpg",
+    "headline": "Clear skies today. Stay ready anyway."
+   },
+   {
+    "id": "doppleriq-16b",
+    "image": "https://claimsheet.io/ads/fb/doppleriq-16b.jpg",
+    "headline": "The radar the pros use."
+   },
+   {
+    "id": "doppleriq-17b",
+    "image": "https://claimsheet.io/ads/fb/doppleriq-17b.jpg",
+    "headline": "Beach day or rain day?"
+   },
+   {
+    "id": "doppleriq-18b",
+    "image": "https://claimsheet.io/ads/fb/doppleriq-18b.jpg",
+    "headline": "Out on the water?"
+   },
+   {
+    "id": "doppleriq-19b",
+    "image": "https://claimsheet.io/ads/fb/doppleriq-19b.jpg",
+    "headline": "Check the sky before you go."
+   },
+   {
+    "id": "doppleriq-20b",
+    "image": "https://claimsheet.io/ads/fb/doppleriq-20b.jpg",
+    "headline": "Weather changes fast."
+   }
+  ],
+  "captions": [
+   "Weather can change fast. Pull up live radar for your town on DopplerIQ before you head out.",
+   "Free live radar for your city, with alerts, the forecast and the nearest radar station all on one page.",
+   "Storms coming through? Watch them move in real time with radar loops from the nearest station.",
+   "Lightning alerts let you know when strikes are getting close to the places you care about.",
+   "Hurricane season tip: check the outlook early in the week, not the day before. DopplerIQ puts the cones, tracks and outlooks in one place.",
+   "Severe weather warnings are drawn right on the map, so you can see if your street is inside the box.",
+   "Planning something outside this weekend? Check the radar and the next couple of days before you commit.",
+   "Hail shows up on radar before it reaches you. DopplerIQ lets you see those cores coming.",
+   "Beautiful sky out there today. If that changes, DopplerIQ will show it first.",
+   "Heading to the beach or out on the boat? Check the wind, the buoys and the radar first.",
+   "Rain timing helps you plan your day. See when it starts and when it moves out.",
+   "DopplerIQ has radar loops, satellite, temperature maps and rain totals all in one place.",
+   "Driving a long way? Check the radar before you leave so you know what you are heading into.",
+   "Cold front coming through? Watch the line move across the map and see when it reaches you.",
+   "Bookmark your city's radar page so it's one tap away when storms pop up.",
+   "When a tornado warning goes out, every second counts. Keep live radar where you can reach it.",
+   "Storm chasers and weather fans: velocity, echo tops and rain rate are all on DopplerIQ.",
+   "Share this with someone who's always asking if it's going to rain.",
+   "No weather looks the same twice. Watch it change live on DopplerIQ.",
+   "Pop-up storms are part of life in the Southeast. Keep an eye on the radar this afternoon.",
+   "Know before you go. Live radar, alerts and the forecast for where you are.",
+   "Clear skies are a good time to set up your weather alerts, so they're ready when you need them.",
+   "Snow, ice or freezing rain on the way? Check the radar and the temperature map together."
+  ]
+ },
+ "dialcheck": {
+  "name": "DialCheck",
+  "link": "https://dialcheck.io/?utm_source=facebook&utm_medium=social&utm_campaign=page",
+  "images": [
+   {
+    "id": "dialcheck-01a",
+    "image": "https://claimsheet.io/ads/fb/dialcheck-01a.jpg",
+    "headline": "Who keeps calling you?"
+   },
+   {
+    "id": "dialcheck-02a",
+    "image": "https://claimsheet.io/ads/fb/dialcheck-02a.jpg",
+    "headline": "Unknown number? Look it up."
+   },
+   {
+    "id": "dialcheck-03a",
+    "image": "https://claimsheet.io/ads/fb/dialcheck-03a.jpg",
+    "headline": "Don't answer that. Check it first."
+   },
+   {
+    "id": "dialcheck-04a",
+    "image": "https://claimsheet.io/ads/fb/dialcheck-04a.jpg",
+    "headline": "Spam calls are getting smarter."
+   },
+   {
+    "id": "dialcheck-05a",
+    "image": "https://claimsheet.io/ads/fb/dialcheck-05a.jpg",
+    "headline": "Text about an unpaid toll?"
+   },
+   {
+    "id": "dialcheck-06a",
+    "image": "https://claimsheet.io/ads/fb/dialcheck-06a.jpg",
+    "headline": "Your bank won't ask for your code."
+   },
+   {
+    "id": "dialcheck-07a",
+    "image": "https://claimsheet.io/ads/fb/dialcheck-07a.jpg",
+    "headline": "Check a number in seconds."
+   },
+   {
+    "id": "dialcheck-08a",
+    "image": "https://claimsheet.io/ads/fb/dialcheck-08a.jpg",
+    "headline": "Report spam. Warn your neighbors."
+   },
+   {
+    "id": "dialcheck-09a",
+    "image": "https://claimsheet.io/ads/fb/dialcheck-09a.jpg",
+    "headline": "Local number? Look closer."
+   },
+   {
+    "id": "dialcheck-10a",
+    "image": "https://claimsheet.io/ads/fb/dialcheck-10a.jpg",
+    "headline": "One search before you call back."
+   },
+   {
+    "id": "dialcheck-11a",
+    "image": "https://claimsheet.io/ads/fb/dialcheck-11a.jpg",
+    "headline": "Watch out for grandparent scams."
+   },
+   {
+    "id": "dialcheck-12a",
+    "image": "https://claimsheet.io/ads/fb/dialcheck-12a.jpg",
+    "headline": "Free reverse phone lookup."
+   },
+   {
+    "id": "dialcheck-13a",
+    "image": "https://claimsheet.io/ads/fb/dialcheck-13a.jpg",
+    "headline": "Enjoy the quiet."
+   },
+   {
+    "id": "dialcheck-14a",
+    "image": "https://claimsheet.io/ads/fb/dialcheck-14a.jpg",
+    "headline": "\"Final notice\" calls are usually fake."
+   },
+   {
+    "id": "dialcheck-15a",
+    "image": "https://claimsheet.io/ads/fb/dialcheck-15a.jpg",
+    "headline": "See what others say about a number."
+   },
+   {
+    "id": "dialcheck-16a",
+    "image": "https://claimsheet.io/ads/fb/dialcheck-16a.jpg",
+    "headline": "Fake delivery texts are everywhere."
+   },
+   {
+    "id": "dialcheck-17a",
+    "image": "https://claimsheet.io/ads/fb/dialcheck-17a.jpg",
+    "headline": "The IRS won't call to demand payment."
+   },
+   {
+    "id": "dialcheck-18a",
+    "image": "https://claimsheet.io/ads/fb/dialcheck-18a.jpg",
+    "headline": "Stop guessing who called."
+   },
+   {
+    "id": "dialcheck-19a",
+    "image": "https://claimsheet.io/ads/fb/dialcheck-19a.jpg",
+    "headline": "Missed call from a strange number?"
+   },
+   {
+    "id": "dialcheck-20a",
+    "image": "https://claimsheet.io/ads/fb/dialcheck-20a.jpg",
+    "headline": "Got a scam call? Report it."
+   },
+   {
+    "id": "dialcheck-01b",
+    "image": "https://claimsheet.io/ads/fb/dialcheck-01b.jpg",
+    "headline": "Who keeps calling you?"
+   },
+   {
+    "id": "dialcheck-02b",
+    "image": "https://claimsheet.io/ads/fb/dialcheck-02b.jpg",
+    "headline": "Unknown number? Look it up."
+   },
+   {
+    "id": "dialcheck-03b",
+    "image": "https://claimsheet.io/ads/fb/dialcheck-03b.jpg",
+    "headline": "Don't answer that. Check it first."
+   },
+   {
+    "id": "dialcheck-04b",
+    "image": "https://claimsheet.io/ads/fb/dialcheck-04b.jpg",
+    "headline": "Spam calls are getting smarter."
+   },
+   {
+    "id": "dialcheck-05b",
+    "image": "https://claimsheet.io/ads/fb/dialcheck-05b.jpg",
+    "headline": "Text about an unpaid toll?"
+   },
+   {
+    "id": "dialcheck-06b",
+    "image": "https://claimsheet.io/ads/fb/dialcheck-06b.jpg",
+    "headline": "Your bank won't ask for your code."
+   },
+   {
+    "id": "dialcheck-07b",
+    "image": "https://claimsheet.io/ads/fb/dialcheck-07b.jpg",
+    "headline": "Check a number in seconds."
+   },
+   {
+    "id": "dialcheck-08b",
+    "image": "https://claimsheet.io/ads/fb/dialcheck-08b.jpg",
+    "headline": "Report spam. Warn your neighbors."
+   },
+   {
+    "id": "dialcheck-09b",
+    "image": "https://claimsheet.io/ads/fb/dialcheck-09b.jpg",
+    "headline": "Local number? Look closer."
+   },
+   {
+    "id": "dialcheck-10b",
+    "image": "https://claimsheet.io/ads/fb/dialcheck-10b.jpg",
+    "headline": "One search before you call back."
+   },
+   {
+    "id": "dialcheck-11b",
+    "image": "https://claimsheet.io/ads/fb/dialcheck-11b.jpg",
+    "headline": "Watch out for grandparent scams."
+   },
+   {
+    "id": "dialcheck-12b",
+    "image": "https://claimsheet.io/ads/fb/dialcheck-12b.jpg",
+    "headline": "Free reverse phone lookup."
+   },
+   {
+    "id": "dialcheck-13b",
+    "image": "https://claimsheet.io/ads/fb/dialcheck-13b.jpg",
+    "headline": "Enjoy the quiet."
+   },
+   {
+    "id": "dialcheck-14b",
+    "image": "https://claimsheet.io/ads/fb/dialcheck-14b.jpg",
+    "headline": "\"Final notice\" calls are usually fake."
+   },
+   {
+    "id": "dialcheck-15b",
+    "image": "https://claimsheet.io/ads/fb/dialcheck-15b.jpg",
+    "headline": "See what others say about a number."
+   },
+   {
+    "id": "dialcheck-16b",
+    "image": "https://claimsheet.io/ads/fb/dialcheck-16b.jpg",
+    "headline": "Fake delivery texts are everywhere."
+   },
+   {
+    "id": "dialcheck-17b",
+    "image": "https://claimsheet.io/ads/fb/dialcheck-17b.jpg",
+    "headline": "The IRS won't call to demand payment."
+   },
+   {
+    "id": "dialcheck-18b",
+    "image": "https://claimsheet.io/ads/fb/dialcheck-18b.jpg",
+    "headline": "Stop guessing who called."
+   },
+   {
+    "id": "dialcheck-19b",
+    "image": "https://claimsheet.io/ads/fb/dialcheck-19b.jpg",
+    "headline": "Missed call from a strange number?"
+   },
+   {
+    "id": "dialcheck-20b",
+    "image": "https://claimsheet.io/ads/fb/dialcheck-20b.jpg",
+    "headline": "Got a scam call? Report it."
+   }
+  ],
+  "captions": [
+   "Got a call from a number you don't know? Look it up free on DialCheck and see if anyone else has reported it.",
+   "Scammers often fake local area codes so you'll pick up. If you don't recognize it, check it first.",
+   "Toll text scam alert: messages saying you owe an unpaid toll and need to pay through a link are a common scam. Don't tap the link.",
+   "Your bank will never call or text asking for the code they just sent you. If someone asks, hang up.",
+   "Got a spam call today? Report the number on DialCheck so the next person knows what it is.",
+   "Grandparent scams use a panicked voice and a story about jail or an accident. Hang up and call your family member directly.",
+   "Fake package delivery texts are everywhere. If you weren't expecting something, don't click.",
+   "The IRS usually contacts you by mail first. A threatening call demanding gift cards is a scam.",
+   "\"This is your final notice\" calls about car warranties are almost always spam. Look up the number and block it.",
+   "Before you call back a missed call from a strange number, take five seconds and look it up.",
+   "DialCheck is a free reverse phone lookup with spam reports from real people.",
+   "Share this with a parent or grandparent. Scammers target the people who answer every call.",
+   "If a caller pushes you to act right now, that's a red flag. Real companies will let you call them back.",
+   "Never pay anyone with gift cards because they called and told you to. That's always a scam.",
+   "Job offer by text that sounds too good to be true? It probably is. Check the number first.",
+   "Got a text from your \"boss\" asking you to buy gift cards? Call them on their real number before doing anything.",
+   "Utility shutoff threat calls are a common scam. Call your utility using the number on your bill.",
+   "Tech support never cold-calls you about a virus on your computer. Hang up.",
+   "Every spam report on DialCheck helps someone else decide whether to answer.",
+   "Wrong-number texts that turn into friendly chats are often the start of a scam. Don't keep talking.",
+   "Look up any US number free at DialCheck and see what other people reported about it.",
+   "Silence unknown callers, then check the voicemails and numbers later on DialCheck.",
+   "Prize or sweepstakes call asking you to pay a fee first? Real prizes don't make you pay to collect."
+  ]
+ }
+}

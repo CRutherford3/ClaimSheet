@@ -1,10 +1,11 @@
 import type { Config } from "@netlify/functions"
-import { postToday } from "../lib/posts.mts"
+import { postRound } from "../lib/posts.mts"
 
-// Daily ClaimSheet Page post, around 11:15 AM Eastern.
+// Facebook Page posts on all three Pages, at five times a day (Eastern, standard time):
+// 8:07 AM, 11:07 AM, 1:07 PM, 4:07 PM and 7:07 PM. Each Page skips 0 to 2 of them a day.
 export default async () => {
   if (!process.env.META_TOKEN || process.env.PAGE_POSTS === "off") return
-  try { console.log(await postToday()) } catch (e: any) { console.log("Page post failed:", e.message) }
+  for (const line of await postRound("slot")) console.log(line)
 }
 
-export const config: Config = { schedule: "17 16 * * *" }
+export const config: Config = { schedule: "7 0,13,16,18,21 * * *" }

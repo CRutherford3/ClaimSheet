@@ -1,59 +1,97 @@
 import { getStore } from "@netlify/blobs"
-import { ADS, dayNumber, graph } from "./meta.mts"
+import { dayNumber, graph } from "./meta.mts"
+import DATA from "./page-posts.json"
 
-// One Facebook Page post a day, rotating through the same photos and graphics as the ads.
-// Storm-specific ads get a calmer caption here, since a Page post reaches everyone,
-// not just people who were just hit.
-const CAPTION: Record<string, string> = {
-  "hail-1": "Hail season comes every year. If it ever damages your home, your adjuster will ask for a list of everything inside that was ruined. ClaimSheet walks you through it room by room on your phone, then gives you a PDF and Excel file ready to send.",
-  "hail-2": "Tip from a former adjuster: after any storm, take photos of the damage before you clean up, and write down what was ruined while you still remember it. ClaimSheet turns that into the contents list your insurer asks for.",
-  "tornado-1": "After a tornado, the contents list is the part of the claim that takes the longest. ClaimSheet breaks it into one room at a time, with photos, prices and ages, in the format adjusters use.",
-  "tornado-2": "Most people forget things when they list their losses: the closets, the cabinets, the garage. ClaimSheet goes room by room so nothing gets left off your claim.",
-  "hurricane-1": "Hurricane tip: before anything gets hauled to the curb, take photos and write down what it was. Once it's gone, it's hard to prove. ClaimSheet helps you build that list from your phone.",
-  "hurricane-2": "Your adjuster needs three things for every item: what it was, what it cost, and how old it was. ClaimSheet asks for exactly that, room by room, and builds the list for you.",
-  "p-hail-1": "Hail this size breaks more than shingles. If it cracks windows and lets water in, the things inside count too. Know what you own before the next storm.",
-  "p-hail-2": "When hail hits, take photos inside and out before you clean anything up. ClaimSheet turns your photos into a room-by-room contents list for your claim.",
-  "p-storm-1": "Storm season is coming back around. Twenty minutes walking through your home with ClaimSheet now could save you hours of guessing after a loss.",
-  "p-tornado-1": "Losing your home's contents is overwhelming. ClaimSheet breaks it into one room at a time, so you can build your claim list at your own pace.",
-  "p-tornado-2": "Could you list everything that was in your home from memory? Most people can't. That's why ClaimSheet exists.",
-  "p-hurricane-1": "After a hurricane, photos and a written list of damaged items make a real difference on a claim. ClaimSheet helps you build both from your phone.",
-  "p-hurricane-2": "Flooded? Document everything before cleanup. And check your policy: flood damage usually needs separate flood coverage.",
+// Facebook Page posts for all three brands: 3 to 5 a day on each Page.
+// Images live in public/ads/fb (photos with wording on them) and are built by a script.
+// Captions rotate on their own, offset each lap, so the same image comes back with
+// different text and the rotation never runs out.
+
+type Brand = "claimsheet" | "doppleriq" | "dialcheck"
+const PAGE_ENV: Record<Brand, string> = {
+  claimsheet: "META_PAGE_CLAIMSHEET",
+  doppleriq: "META_PAGE_DOPPLERIQ",
+  dialcheck: "META_PAGE_DIALCHECK",
 }
-export const POSTS = (() => {
-  const spec = ADS.filter((a) => a.kinds !== "all"), gen = ADS.filter((a) => a.kinds === "all")
-  const order = []
-  for (let i = 0; i < Math.max(spec.length, gen.length); i++) { if (gen[i]) order.push(gen[i]); if (spec[i]) order.push(spec[i]) }
-  return order.map((a) => ({
-    id: a.id,
-    image: a.image.startsWith("http") ? a.image : `https://claimsheet.io/ads/${a.image}`,
-    message: `${CAPTION[a.id] || `${a.headline}\n\n${a.text}`}\n\nStart your list at claimsheet.io`,
-  }))
-})()
+export const BRANDS = Object.keys(PAGE_ENV) as Brand[]
+const data = DATA as Record<Brand, { name: string; link: string; images: { id: string; image: string }[]; captions: string[] }>
 
-type PostState = { lastDay?: number; lastId?: string; count: number; log: string[] }
+// Five posting times a day (Eastern): about 8 AM, 11 AM, 1 PM, 4 PM and 7 PM.
+// Each Page skips 0 to 2 of them per day, so it lands on 3 to 5 posts.
+export const SLOT_HOURS_UTC = [13, 16, 18, 21, 0]
+const hash = (n: number) => { let x = (n * 2654435761) >>> 0; x ^= x >>> 15; x = Math.imul(x, 2246822519) >>> 0; return (x ^ (x >>> 13)) >>> 0 }
+export function slotsFor(brand: Brand, day: number): number[] {
+  const h = hash(day * 7 + BRANDS.indexOf(brand) + 1)
+  const skip = h % 3 // 0, 1 or 2 slots skipped
+  const out = [0, 1, 2, 3, 4]
+  for (let i = 0; i < skip; i++) out.splice((h >>> (4 + i * 3)) % out.length, 1)
+  return out
+}
+
+export function postFor(brand: Brand, n: number) {
+  const d = data[brand]
+  const img = d.images[n % d.images.length]
+  const lap = Math.floor(n / d.images.length)
+  const caption = d.captions[(n + lap * 5) % d.captions.length]
+  return { id: img.id, image: img.image, message: `${caption}\n\n${d.link}` }
+}
+export const poolSizes = () => Object.fromEntries(BRANDS.map((b) => [b, data[b].images.length]))
+
+type BrandState = { count: number; lastAt?: number; lastKey?: string; lastId?: string }
+type PostState = { brands: Partial<Record<Brand, BrandState>>; log: string[] }
 const store = () => getStore({ name: "storm-ads", consistency: "strong" })
 export async function postState(): Promise<PostState> {
-  return ((await store().get("posts", { type: "json" })) as PostState) || { count: 0, log: [] }
+  const s = (await store().get("page-posts", { type: "json" })) as PostState | null
+  if (s) return s
+  // Carry over the count from the old one-a-day ClaimSheet posts.
+  const old = (await store().get("posts", { type: "json" })) as { count?: number } | null
+  return { brands: { claimsheet: { count: old?.count || 0 } }, log: [] }
 }
 
-// Posts today's item, unless today's post already went out (force skips that check).
-export async function postToday(now = Date.now(), force = false) {
-  const ps = await postState()
-  const day = dayNumber(now)
-  if (!force && ps.lastDay === day) return `Already posted today (${ps.lastId}).`
-  const page = process.env.META_PAGE_CLAIMSHEET
-  if (!page) throw new Error("META_PAGE_CLAIMSHEET is not set")
-  const p = POSTS[day % POSTS.length]
+async function postOne(brand: Brand, bs: BrandState, now: number) {
+  const page = process.env[PAGE_ENV[brand]]
+  if (!page) return `${data[brand].name}: skipped, ${PAGE_ENV[brand]} is not set in Netlify.`
+  const p = postFor(brand, bs.count)
   const { access_token } = await graph(page, { fields: "access_token" }, "GET")
-  if (!access_token) throw new Error("No Page token. The token needs pages_manage_posts and the Page assigned.")
+  if (!access_token) throw new Error(`${data[brand].name}: no Page token. The token needs pages_manage_posts for this Page.`)
   const r = await fetch(`https://graph.facebook.com/${process.env.META_API_VERSION || "v25.0"}/${page}/photos`, {
     method: "POST", body: new URLSearchParams({ url: p.image, message: p.message, published: "true", access_token }),
   })
   const j: any = await r.json()
-  if (j.error) throw new Error(`Page post: ${j.error.error_user_msg || j.error.message}`)
-  ps.lastDay = day; ps.lastId = p.id; ps.count++
-  ps.log.push(`${new Date(now).toISOString()} posted ${p.id} (${j.post_id || j.id})`)
-  ps.log = ps.log.slice(-60)
-  await store().setJSON("posts", ps)
-  return `Posted ${p.id}.`
+  if (j.error) throw new Error(`${data[brand].name}: ${j.error.error_user_msg || j.error.message}`)
+  bs.count++; bs.lastAt = now; bs.lastId = p.id
+  return `${data[brand].name}: posted ${p.id} (${j.post_id || j.id})`
+}
+
+// mode "slot": called by the cron; posts on each Page whose schedule includes this time slot.
+// mode "now": posts the next item on every Page that hasn't posted in the last 90 minutes.
+// mode "force": posts the next item on every Page right away.
+export async function postRound(mode: "slot" | "now" | "force", now = Date.now()) {
+  const ps = await postState()
+  const day = dayNumber(now)
+  const hourUtc = new Date(now).getUTCHours()
+  const slot = SLOT_HOURS_UTC.indexOf(hourUtc)
+  const lines: string[] = []
+  for (const brand of BRANDS) {
+    const bs = (ps.brands[brand] ||= { count: 0 })
+    try {
+      if (mode === "slot") {
+        if (slot < 0) { lines.push(`${brand}: not a posting hour.`); continue }
+        const key = `${day}-${slot}`
+        if (bs.lastKey === key) { lines.push(`${brand}: already posted this slot.`); continue }
+        if (!slotsFor(brand, day).includes(slot)) { lines.push(`${brand}: resting this slot.`); continue }
+        lines.push(await postOne(brand, bs, now)); bs.lastKey = key
+      } else {
+        if (mode === "now" && bs.lastAt && now - bs.lastAt < 90 * 60_000) { lines.push(`${brand}: posted recently, waiting.`); continue }
+        lines.push(await postOne(brand, bs, now))
+      }
+    } catch (e: any) {
+      lines.push(`Error: ${e.message}`)
+    }
+  }
+  const stamp = new Date(now).toISOString()
+  ps.log.push(...lines.filter((l) => !/not a posting hour|resting|already posted|waiting/.test(l)).map((l) => `${stamp} ${l}`))
+  ps.log = ps.log.slice(-120)
+  await store().setJSON("page-posts", ps)
+  return lines
 }
