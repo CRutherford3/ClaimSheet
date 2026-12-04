@@ -127,4 +127,5 @@ ${refresh ? `<form id=more method=post action="${PATH}"><input type=hidden name=
   return new Response(html, { headers: { ...SECURITY, "content-type": "text/html; charset=utf-8" } })
 }
 
-export const config: Config = { path: PATH }
+// Written out in full: Netlify only reads a plain string here, not a variable.
+export const config: Config = { path: "/api/storm-ads" }
