@@ -512,9 +512,19 @@
     "caption": 3
    },
    {
+    "id": "dialcheck-p-couple-1",
+    "image": "https://claimsheet.io/ads/fb/dialcheck-p-couple-1.jpg",
+    "headline": ""
+   },
+   {
     "id": "dialcheck-03a",
     "image": "https://claimsheet.io/ads/fb/dialcheck-03a.jpg",
     "headline": "Don't answer that. Check it first."
+   },
+   {
+    "id": "dialcheck-p-worried",
+    "image": "https://claimsheet.io/ads/fb/dialcheck-p-worried.jpg",
+    "headline": ""
    },
    {
     "id": "dialcheck-04a",
@@ -522,8 +532,18 @@
     "headline": "Spam calls are getting smarter."
    },
    {
+    "id": "dialcheck-p-lookup",
+    "image": "https://claimsheet.io/ads/fb/dialcheck-p-lookup.jpg",
+    "headline": ""
+   },
+   {
     "id": "dialcheck-g-robocall",
     "image": "https://claimsheet.io/ads/fb/dialcheck-g-robocall.jpg",
+    "headline": ""
+   },
+   {
+    "id": "dialcheck-p-incoming",
+    "image": "https://claimsheet.io/ads/fb/dialcheck-p-incoming.jpg",
     "headline": ""
    },
    {
@@ -533,14 +553,29 @@
     "caption": 2
    },
    {
+    "id": "dialcheck-p-car",
+    "image": "https://claimsheet.io/ads/fb/dialcheck-p-car.jpg",
+    "headline": ""
+   },
+   {
     "id": "dialcheck-06a",
     "image": "https://claimsheet.io/ads/fb/dialcheck-06a.jpg",
     "headline": "Your bank won't ask for your code.",
     "caption": 3
    },
    {
+    "id": "dialcheck-p-family",
+    "image": "https://claimsheet.io/ads/fb/dialcheck-p-family.jpg",
+    "headline": ""
+   },
+   {
     "id": "dialcheck-g-scammer",
     "image": "https://claimsheet.io/ads/fb/dialcheck-g-scammer.jpg",
+    "headline": ""
+   },
+   {
+    "id": "dialcheck-p-couple-2",
+    "image": "https://claimsheet.io/ads/fb/dialcheck-p-couple-2.jpg",
     "headline": ""
    },
    {
