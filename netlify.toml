@@ -1,6 +1,8 @@
 [build]
   publish = "public"
-  command = "npm install"
+  # Also rebuilds the DialCheck Facebook post images from stock photos (scripts/stock-posts.mjs).
+  # That step can never fail the build.
+  command = "npm install && (npm install --no-save sharp@0.33.5 && node scripts/stock-posts.mjs || echo stock-posts skipped)"
 
 [functions]
   node_bundler = "esbuild"

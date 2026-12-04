@@ -1,0 +1,205 @@
+{
+ "note": "DialCheck Facebook posts rebuilt on each deploy: a free Pexels stock photo (pexels.com/license) under the wording in overlays/. If a download fails, the copy already in public/ads/fb stays.",
+ "posts": [
+  {
+   "id": "dialcheck-01a",
+   "photo": 3777565,
+   "overlay": "dialcheck-01.png"
+  },
+  {
+   "id": "dialcheck-01b",
+   "photo": 6975192,
+   "overlay": "dialcheck-01.png"
+  },
+  {
+   "id": "dialcheck-02a",
+   "photo": 8323444,
+   "overlay": "dialcheck-02.png"
+  },
+  {
+   "id": "dialcheck-02b",
+   "photo": 6948094,
+   "overlay": "dialcheck-02.png"
+  },
+  {
+   "id": "dialcheck-03a",
+   "photo": 7534100,
+   "overlay": "dialcheck-03.png"
+  },
+  {
+   "id": "dialcheck-03b",
+   "photo": 6874051,
+   "overlay": "dialcheck-03.png"
+  },
+  {
+   "id": "dialcheck-04a",
+   "photo": 7534794,
+   "overlay": "dialcheck-04.png"
+  },
+  {
+   "id": "dialcheck-04b",
+   "photo": 7927406,
+   "overlay": "dialcheck-04.png"
+  },
+  {
+   "id": "dialcheck-05a",
+   "photo": 7699373,
+   "overlay": "dialcheck-05.png"
+  },
+  {
+   "id": "dialcheck-05b",
+   "photo": 7431565,
+   "overlay": "dialcheck-05.png"
+  },
+  {
+   "id": "dialcheck-06a",
+   "photo": 33736848,
+   "overlay": "dialcheck-06.png"
+  },
+  {
+   "id": "dialcheck-06b",
+   "photo": 5384503,
+   "overlay": "dialcheck-06.png"
+  },
+  {
+   "id": "dialcheck-07a",
+   "photo": 4797689,
+   "overlay": "dialcheck-07.png"
+  },
+  {
+   "id": "dialcheck-07b",
+   "photo": 8528981,
+   "overlay": "dialcheck-07.png"
+  },
+  {
+   "id": "dialcheck-08a",
+   "photo": 8972579,
+   "overlay": "dialcheck-08.png"
+  },
+  {
+   "id": "dialcheck-08b",
+   "photo": 6817648,
+   "overlay": "dialcheck-08.png"
+  },
+  {
+   "id": "dialcheck-09a",
+   "photo": 3727472,
+   "overlay": "dialcheck-09.png"
+  },
+  {
+   "id": "dialcheck-09b",
+   "photo": 6415024,
+   "overlay": "dialcheck-09.png"
+  },
+  {
+   "id": "dialcheck-10a",
+   "photo": 7428580,
+   "overlay": "dialcheck-10.png"
+  },
+  {
+   "id": "dialcheck-10b",
+   "photo": 39191053,
+   "overlay": "dialcheck-10.png"
+  },
+  {
+   "id": "dialcheck-11a",
+   "photo": 6975192,
+   "overlay": "dialcheck-11.png"
+  },
+  {
+   "id": "dialcheck-11b",
+   "photo": 3777565,
+   "overlay": "dialcheck-11.png"
+  },
+  {
+   "id": "dialcheck-12a",
+   "photo": 6948094,
+   "overlay": "dialcheck-12.png"
+  },
+  {
+   "id": "dialcheck-12b",
+   "photo": 8323444,
+   "overlay": "dialcheck-12.png"
+  },
+  {
+   "id": "dialcheck-13a",
+   "photo": 6874051,
+   "overlay": "dialcheck-13.png"
+  },
+  {
+   "id": "dialcheck-13b",
+   "photo": 7534100,
+   "overlay": "dialcheck-13.png"
+  },
+  {
+   "id": "dialcheck-14a",
+   "photo": 7927406,
+   "overlay": "dialcheck-14.png"
+  },
+  {
+   "id": "dialcheck-14b",
+   "photo": 7534794,
+   "overlay": "dialcheck-14.png"
+  },
+  {
+   "id": "dialcheck-15a",
+   "photo": 7431565,
+   "overlay": "dialcheck-15.png"
+  },
+  {
+   "id": "dialcheck-15b",
+   "photo": 7699373,
+   "overlay": "dialcheck-15.png"
+  },
+  {
+   "id": "dialcheck-16a",
+   "photo": 5384503,
+   "overlay": "dialcheck-16.png"
+  },
+  {
+   "id": "dialcheck-16b",
+   "photo": 33736848,
+   "overlay": "dialcheck-16.png"
+  },
+  {
+   "id": "dialcheck-17a",
+   "photo": 8528981,
+   "overlay": "dialcheck-17.png"
+  },
+  {
+   "id": "dialcheck-17b",
+   "photo": 4797689,
+   "overlay": "dialcheck-17.png"
+  },
+  {
+   "id": "dialcheck-18a",
+   "photo": 6817648,
+   "overlay": "dialcheck-18.png"
+  },
+  {
+   "id": "dialcheck-18b",
+   "photo": 8972579,
+   "overlay": "dialcheck-18.png"
+  },
+  {
+   "id": "dialcheck-19a",
+   "photo": 6415024,
+   "overlay": "dialcheck-19.png"
+  },
+  {
+   "id": "dialcheck-19b",
+   "photo": 3727472,
+   "overlay": "dialcheck-19.png"
+  },
+  {
+   "id": "dialcheck-20a",
+   "photo": 39191053,
+   "overlay": "dialcheck-20.png"
+  },
+  {
+   "id": "dialcheck-20b",
+   "photo": 7428580,
+   "overlay": "dialcheck-20.png"
+  }
+ ]
+}
