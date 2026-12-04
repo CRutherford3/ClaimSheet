@@ -48,11 +48,27 @@ export async function postState(): Promise<PostState> {
   return { brands: { claimsheet: { count: old?.count || 0 } }, log: [] }
 }
 
+// Finds a Page the token can manage by its name (e.g. "DialCheck"), for when its ID isn't set in Netlify.
+let pageList: { id: string; name: string; access_token?: string }[] | null = null
+async function findPage(name: string) {
+  if (!pageList) {
+    try { pageList = (await graph("me/accounts", { fields: "id,name,access_token", limit: "100" }, "GET")).data || [] }
+    catch { pageList = [] }
+  }
+  const norm = (x: string) => x.toLowerCase().replace(/[^a-z0-9]/g, "")
+  return pageList!.find((p) => norm(p.name).includes(norm(name)))
+}
+
 async function postOne(brand: Brand, bs: BrandState, now: number) {
-  const page = process.env[PAGE_ENV[brand]]
-  if (!page) return `${data[brand].name}: skipped, ${PAGE_ENV[brand]} is not set in Netlify.`
+  let page = process.env[PAGE_ENV[brand]]
+  let access_token: string | undefined
+  if (!page) {
+    const found = await findPage(data[brand].name)
+    if (!found) return `${data[brand].name}: skipped, no Page ID in Netlify and the Facebook token can't see a Page by that name.`
+    page = found.id; access_token = found.access_token
+  }
   const p = postFor(brand, bs.count)
-  const { access_token } = await graph(page, { fields: "access_token" }, "GET")
+  if (!access_token) access_token = (await graph(page, { fields: "access_token" }, "GET")).access_token
   if (!access_token) throw new Error(`${data[brand].name}: no Page token. The token needs pages_manage_posts for this Page.`)
   const r = await fetch(`https://graph.facebook.com/${process.env.META_API_VERSION || "v25.0"}/${page}/photos`, {
     method: "POST", body: new URLSearchParams({ url: p.image, message: p.message, published: "true", access_token }),
@@ -60,7 +76,7 @@ async function postOne(brand: Brand, bs: BrandState, now: number) {
   const j: any = await r.json()
   if (j.error) throw new Error(`${data[brand].name}: ${j.error.error_user_msg || j.error.message}`)
   bs.count++; bs.lastAt = now; bs.lastId = p.id
-  return `${data[brand].name}: posted ${p.id} (${j.post_id || j.id})`
+  return `${data[brand].name}: posted ${p.id} on Page ${page} (${j.post_id || j.id})`
 }
 
 // mode "slot": called by the cron; posts on each Page whose schedule includes this time slot.

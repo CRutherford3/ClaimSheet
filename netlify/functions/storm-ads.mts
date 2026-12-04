@@ -97,7 +97,7 @@ export default async (req: Request) => {
       await saveState(s)
       notes.push("All storm ad sets paused and areas cleared.")
     }
-    if (action === "post" || action === "post-force") notes.push(...(await postRound(action === "post" ? "now" : "force")))
+    if (action === "post" || action === "post-force") { const lines = await postRound(action === "post" ? "now" : "force"); lines.forEach((l) => console.log("page post:", l)); notes.push(...lines) }
     if (action === "run") notes.push(...(await runOnce()).lines, "Checked the weather.")
   } catch (e: any) {
     notes.push(`Error: ${e.message}`)
