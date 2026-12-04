@@ -508,7 +508,8 @@
    {
     "id": "dialcheck-g-bank-scam",
     "image": "https://claimsheet.io/ads/fb/dialcheck-g-bank-scam.jpg",
-    "headline": ""
+    "headline": "",
+    "caption": 3
    },
    {
     "id": "dialcheck-03a",
@@ -528,12 +529,14 @@
    {
     "id": "dialcheck-05a",
     "image": "https://claimsheet.io/ads/fb/dialcheck-05a.jpg",
-    "headline": "Text about an unpaid toll?"
+    "headline": "Text about an unpaid toll?",
+    "caption": 2
    },
    {
     "id": "dialcheck-06a",
     "image": "https://claimsheet.io/ads/fb/dialcheck-06a.jpg",
-    "headline": "Your bank won't ask for your code."
+    "headline": "Your bank won't ask for your code.",
+    "caption": 3
    },
    {
     "id": "dialcheck-g-scammer",
@@ -548,7 +551,8 @@
    {
     "id": "dialcheck-08a",
     "image": "https://claimsheet.io/ads/fb/dialcheck-08a.jpg",
-    "headline": "Report spam. Warn your neighbors."
+    "headline": "Report spam. Warn your neighbors.",
+    "caption": 4
    },
    {
     "id": "dialcheck-g-spam-call",
@@ -558,12 +562,14 @@
    {
     "id": "dialcheck-09a",
     "image": "https://claimsheet.io/ads/fb/dialcheck-09a.jpg",
-    "headline": "Local number? Look closer."
+    "headline": "Local number? Look closer.",
+    "caption": 1
    },
    {
     "id": "dialcheck-10a",
     "image": "https://claimsheet.io/ads/fb/dialcheck-10a.jpg",
-    "headline": "One search before you call back."
+    "headline": "One search before you call back.",
+    "caption": 9
    },
    {
     "id": "dialcheck-g-telemarketer",
@@ -573,7 +579,8 @@
    {
     "id": "dialcheck-11a",
     "image": "https://claimsheet.io/ads/fb/dialcheck-11a.jpg",
-    "headline": "Watch out for grandparent scams."
+    "headline": "Watch out for grandparent scams.",
+    "caption": 5
    },
    {
     "id": "dialcheck-12a",
@@ -593,12 +600,14 @@
    {
     "id": "dialcheck-14a",
     "image": "https://claimsheet.io/ads/fb/dialcheck-14a.jpg",
-    "headline": "\"Final notice\" calls are usually fake."
+    "headline": "\"Final notice\" calls are usually fake.",
+    "caption": 8
    },
    {
     "id": "dialcheck-g-toll-text",
     "image": "https://claimsheet.io/ads/fb/dialcheck-g-toll-text.jpg",
-    "headline": ""
+    "headline": "",
+    "caption": 2
    },
    {
     "id": "dialcheck-15a",
@@ -608,17 +617,20 @@
    {
     "id": "dialcheck-16a",
     "image": "https://claimsheet.io/ads/fb/dialcheck-16a.jpg",
-    "headline": "Fake delivery texts are everywhere."
+    "headline": "Fake delivery texts are everywhere.",
+    "caption": 6
    },
    {
     "id": "dialcheck-g-package-text",
     "image": "https://claimsheet.io/ads/fb/dialcheck-g-package-text.jpg",
-    "headline": ""
+    "headline": "",
+    "caption": 6
    },
    {
     "id": "dialcheck-17a",
     "image": "https://claimsheet.io/ads/fb/dialcheck-17a.jpg",
-    "headline": "The IRS won't call to demand payment."
+    "headline": "The IRS won't call to demand payment.",
+    "caption": 7
    },
    {
     "id": "dialcheck-18a",
@@ -628,22 +640,26 @@
    {
     "id": "dialcheck-g-irs-call",
     "image": "https://claimsheet.io/ads/fb/dialcheck-g-irs-call.jpg",
-    "headline": ""
+    "headline": "",
+    "caption": 7
    },
    {
     "id": "dialcheck-19a",
     "image": "https://claimsheet.io/ads/fb/dialcheck-19a.jpg",
-    "headline": "Missed call from a strange number?"
+    "headline": "Missed call from a strange number?",
+    "caption": 9
    },
    {
     "id": "dialcheck-20a",
     "image": "https://claimsheet.io/ads/fb/dialcheck-20a.jpg",
-    "headline": "Got a scam call? Report it."
+    "headline": "Got a scam call? Report it.",
+    "caption": 4
    },
    {
     "id": "dialcheck-g-grandparent",
     "image": "https://claimsheet.io/ads/fb/dialcheck-g-grandparent.jpg",
-    "headline": ""
+    "headline": "",
+    "caption": 5
    },
    {
     "id": "dialcheck-01b",
@@ -658,7 +674,8 @@
    {
     "id": "dialcheck-g-gift-cards",
     "image": "https://claimsheet.io/ads/fb/dialcheck-g-gift-cards.jpg",
-    "headline": ""
+    "headline": "",
+    "caption": 13
    },
    {
     "id": "dialcheck-03b",
@@ -673,22 +690,26 @@
    {
     "id": "dialcheck-g-car-warranty",
     "image": "https://claimsheet.io/ads/fb/dialcheck-g-car-warranty.jpg",
-    "headline": ""
+    "headline": "",
+    "caption": 8
    },
    {
     "id": "dialcheck-05b",
     "image": "https://claimsheet.io/ads/fb/dialcheck-05b.jpg",
-    "headline": "Text about an unpaid toll?"
+    "headline": "Text about an unpaid toll?",
+    "caption": 2
    },
    {
     "id": "dialcheck-06b",
     "image": "https://claimsheet.io/ads/fb/dialcheck-06b.jpg",
-    "headline": "Your bank won't ask for your code."
+    "headline": "Your bank won't ask for your code.",
+    "caption": 3
    },
    {
     "id": "dialcheck-g-tech-support",
     "image": "https://claimsheet.io/ads/fb/dialcheck-g-tech-support.jpg",
-    "headline": ""
+    "headline": "",
+    "caption": 17
    },
    {
     "id": "dialcheck-07b",
@@ -698,32 +719,38 @@
    {
     "id": "dialcheck-08b",
     "image": "https://claimsheet.io/ads/fb/dialcheck-08b.jpg",
-    "headline": "Report spam. Warn your neighbors."
+    "headline": "Report spam. Warn your neighbors.",
+    "caption": 4
    },
    {
     "id": "dialcheck-g-prize",
     "image": "https://claimsheet.io/ads/fb/dialcheck-g-prize.jpg",
-    "headline": ""
+    "headline": "",
+    "caption": 22
    },
    {
     "id": "dialcheck-09b",
     "image": "https://claimsheet.io/ads/fb/dialcheck-09b.jpg",
-    "headline": "Local number? Look closer."
+    "headline": "Local number? Look closer.",
+    "caption": 1
    },
    {
     "id": "dialcheck-10b",
     "image": "https://claimsheet.io/ads/fb/dialcheck-10b.jpg",
-    "headline": "One search before you call back."
+    "headline": "One search before you call back.",
+    "caption": 9
    },
    {
     "id": "dialcheck-g-job-text",
     "image": "https://claimsheet.io/ads/fb/dialcheck-g-job-text.jpg",
-    "headline": ""
+    "headline": "",
+    "caption": 14
    },
    {
     "id": "dialcheck-11b",
     "image": "https://claimsheet.io/ads/fb/dialcheck-11b.jpg",
-    "headline": "Watch out for grandparent scams."
+    "headline": "Watch out for grandparent scams.",
+    "caption": 5
    },
    {
     "id": "dialcheck-12b",
@@ -733,7 +760,8 @@
    {
     "id": "dialcheck-g-missed-call",
     "image": "https://claimsheet.io/ads/fb/dialcheck-g-missed-call.jpg",
-    "headline": ""
+    "headline": "",
+    "caption": 9
    },
    {
     "id": "dialcheck-13b",
@@ -743,12 +771,14 @@
    {
     "id": "dialcheck-14b",
     "image": "https://claimsheet.io/ads/fb/dialcheck-14b.jpg",
-    "headline": "\"Final notice\" calls are usually fake."
+    "headline": "\"Final notice\" calls are usually fake.",
+    "caption": 8
    },
    {
     "id": "dialcheck-g-local-spoof",
     "image": "https://claimsheet.io/ads/fb/dialcheck-g-local-spoof.jpg",
-    "headline": ""
+    "headline": "",
+    "caption": 1
    },
    {
     "id": "dialcheck-15b",
@@ -758,17 +788,20 @@
    {
     "id": "dialcheck-16b",
     "image": "https://claimsheet.io/ads/fb/dialcheck-16b.jpg",
-    "headline": "Fake delivery texts are everywhere."
+    "headline": "Fake delivery texts are everywhere.",
+    "caption": 6
    },
    {
     "id": "dialcheck-g-utility",
     "image": "https://claimsheet.io/ads/fb/dialcheck-g-utility.jpg",
-    "headline": ""
+    "headline": "",
+    "caption": 16
    },
    {
     "id": "dialcheck-17b",
     "image": "https://claimsheet.io/ads/fb/dialcheck-17b.jpg",
-    "headline": "The IRS won't call to demand payment."
+    "headline": "The IRS won't call to demand payment.",
+    "caption": 7
    },
    {
     "id": "dialcheck-18b",
@@ -778,22 +811,50 @@
    {
     "id": "dialcheck-g-bank-code",
     "image": "https://claimsheet.io/ads/fb/dialcheck-g-bank-code.jpg",
-    "headline": ""
+    "headline": "",
+    "caption": 3
    },
    {
     "id": "dialcheck-19b",
     "image": "https://claimsheet.io/ads/fb/dialcheck-19b.jpg",
-    "headline": "Missed call from a strange number?"
+    "headline": "Missed call from a strange number?",
+    "caption": 9
    },
    {
     "id": "dialcheck-20b",
     "image": "https://claimsheet.io/ads/fb/dialcheck-20b.jpg",
-    "headline": "Got a scam call? Report it."
+    "headline": "Got a scam call? Report it.",
+    "caption": 4
    },
    {
     "id": "dialcheck-g-report-spam",
     "image": "https://claimsheet.io/ads/fb/dialcheck-g-report-spam.jpg",
-    "headline": ""
+    "headline": "",
+    "caption": 4
+   },
+   {
+    "id": "dialcheck-p-safe-call",
+    "image": "https://claimsheet.io/ads/fb/dialcheck-p-safe-call.jpg",
+    "headline": "Know who's calling before you pick up.",
+    "caption": 23
+   },
+   {
+    "id": "dialcheck-p-scam-check",
+    "image": "https://claimsheet.io/ads/fb/dialcheck-p-scam-check.jpg",
+    "headline": "Got a call that felt off?",
+    "caption": 24
+   },
+   {
+    "id": "dialcheck-p-id-scan",
+    "image": "https://claimsheet.io/ads/fb/dialcheck-p-id-scan.jpg",
+    "headline": "Texting someone new? Check them first.",
+    "caption": 25
+   },
+   {
+    "id": "dialcheck-p-not-who-you-think",
+    "image": "https://claimsheet.io/ads/fb/dialcheck-p-not-who-you-think.jpg",
+    "headline": "Not who you think.",
+    "caption": 26
    }
   ],
   "captions": [
@@ -819,7 +880,21 @@
    "Wrong-number texts that turn into friendly chats are often the start of a scam. Don't keep talking.",
    "Look up any US number free at DialCheck and see what other people reported about it.",
    "Silence unknown callers, then check the voicemails and numbers later on DialCheck.",
-   "Prize or sweepstakes call asking you to pay a fee first? Real prizes don't make you pay to collect."
+   "Prize or sweepstakes call asking you to pay a fee first? Real prizes don't make you pay to collect.",
+   "Unknown number calling? Don't guess. Look it up free on DialCheck before you answer. Works for any US number, no sign-up needed.",
+   "Missed a call from a number you don't know? Before you call back, check if other people have reported it as a scam. It's free and takes a few seconds.",
+   "Met someone online or got a text from a number you don't recognize? Look it up on DialCheck first and see the line type and location. Free, no sign-up.",
+   "Scammers spoof local area codes so you'll pick up. A familiar area code doesn't mean the caller is safe. Check any number free before you answer or call back."
+  ],
+  "generic": [
+   0,
+   10,
+   11,
+   12,
+   18,
+   19,
+   20,
+   21
   ]
  }
 }
