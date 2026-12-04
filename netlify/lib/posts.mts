@@ -82,13 +82,14 @@ async function postOne(brand: Brand, bs: BrandState, now: number) {
 // mode "slot": called by the cron; posts on each Page whose schedule includes this time slot.
 // mode "now": posts the next item on every Page that hasn't posted in the last 90 minutes.
 // mode "force": posts the next item on every Page right away.
-export async function postRound(mode: "slot" | "now" | "force", now = Date.now()) {
+export async function postRound(mode: "slot" | "now" | "force", now = Date.now(), only?: string) {
   const ps = await postState()
   const day = dayNumber(now)
   const hourUtc = new Date(now).getUTCHours()
   const slot = SLOT_HOURS_UTC.indexOf(hourUtc)
   const lines: string[] = []
   for (const brand of BRANDS) {
+    if (only && only !== brand) continue
     const bs = (ps.brands[brand] ||= { count: 0 })
     try {
       if (mode === "slot") {

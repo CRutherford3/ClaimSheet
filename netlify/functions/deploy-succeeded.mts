@@ -8,11 +8,15 @@ export const handler = async (event: { body?: string }) => {
   // on every Page right away, instead of waiting for the next scheduled time.
   try {
     const title = String(JSON.parse(event?.body || "{}")?.payload?.title || "")
-    if (/\[post now\]/i.test(title) && process.env.STORM_ADS_KEY && process.env.META_TOKEN) {
+    // "[post now]" posts on every Page that hasn't posted in 90 minutes.
+    // "[post now dialcheck]" (or claimsheet / doppleriq) posts on that one Page right away.
+    const m = title.match(/\[post now(?: (claimsheet|doppleriq|dialcheck))?\]/i);
+    if (m && process.env.STORM_ADS_KEY && process.env.META_TOKEN) {
+      const body = m[1] ? `action=post-force&brand=${m[1].toLowerCase()}` : "action=post";
       const r = await fetch("https://claimsheet.io/api/storm-ads", {
         method: "POST",
         headers: { "x-storm-ads-key": process.env.STORM_ADS_KEY, "content-type": "application/x-www-form-urlencoded" },
-        body: "action=post",
+        body,
       });
       console.log("Post now:", r.status);
     }

@@ -74,7 +74,9 @@ export default async (req: Request) => {
   if (!headerOk && !(cookie && (await same(cookie.slice(COOKIE.length + 1), token)))) return signInPage()
 
   // Actions only run from a POSTed form. The SameSite=Strict cookie means other sites can't trigger them.
-  const action = req.method === "POST" ? String((await req.formData()).get("action") || "") : ""
+  const form = req.method === "POST" ? await req.formData() : null
+  const action = form ? String(form.get("action") || "") : ""
+  const onlyBrand = form ? String(form.get("brand") || "") || undefined : undefined
   const notes: string[] = []
   let refresh = false
   try {
@@ -97,7 +99,7 @@ export default async (req: Request) => {
       await saveState(s)
       notes.push("All storm ad sets paused and areas cleared.")
     }
-    if (action === "post" || action === "post-force") { const lines = await postRound(action === "post" ? "now" : "force"); lines.forEach((l) => console.log("page post:", l)); notes.push(...lines) }
+    if (action === "post" || action === "post-force") { const lines = await postRound(action === "post" ? "now" : "force", Date.now(), onlyBrand); lines.forEach((l) => console.log("page post:", l)); notes.push(...lines) }
     if (action === "run") notes.push(...(await runOnce()).lines, "Checked the weather.")
   } catch (e: any) {
     notes.push(`Error: ${e.message}`)
