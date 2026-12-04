@@ -2,7 +2,8 @@
    Same file on all three sites. Drop <div class="xpromo-slot" data-rotate="claimsheet,doppleriq"></div>
    (or data-brand="doppleriq" / "dialcheck" / "any") anywhere and include this script.
    data-size="wide" (default), "box" or "mini" picks the layout.
-   Photos are public domain (NOAA, FEMA, BLM) from Wikimedia Commons. */
+   Photos are public domain (NOAA, FEMA, BLM) from Wikimedia Commons, except
+   the /img/ad-*.webp images hosted on dialcheck.io. */
 (function () {
   var SRC = (location.hostname.indexOf('claimsheet') > -1) ? 'claimsheet'
     : (location.hostname.indexOf('weather') > -1 || location.hostname.indexOf('doppler') > -1) ? 'doppleriq' : 'dialcheck';
@@ -12,14 +13,14 @@
     doppleriq: {
       url: 'https://doppleriq.app/', name: 'DopplerIQ', color: '#2563eb',
       items: [
-        { tag: 'Severe weather', img: 'Dszpics1.jpg', h: 'Stay aware of severe weather.', s: 'Live radar, tornado warnings and alerts for where you are.', cta: 'Open live radar' },
-        { tag: 'Pro radar', img: 'Supercell7_-_NOAA.jpg', h: 'Try a professional weather app.', s: 'Doppler velocity, storm tracks and the radar the pros use.', cta: 'Try DopplerIQ' },
-        { tag: 'Lightning', img: 'Lightning_NOAA.jpg', h: 'Lightning close by? Know first.', s: 'Lightning and storm alerts for the places you care about.', cta: 'Get alerts' },
-        { tag: 'Hail', img: 'Hailstorm.jpg', h: 'Hail on the way?', s: 'See hail cores on live radar before they reach you.', cta: 'Check the radar' },
-        { tag: 'Wildfire', img: 'Deerfire.jpg', h: 'Fires and smoke, on one map.', s: 'Track wildfires, smoke and air quality live.', cta: 'See the map' },
-        { tag: 'Hurricanes', img: 'Effects_of_Hurricane_Charley_from_FEMA_Photo_Library_7.jpg', h: 'Hurricane season? Be ready.', s: 'Live cones, tracks and spaghetti models in one app.', cta: 'Track storms' },
-        { tag: 'Tornado warnings', img: 'Isolated_supercell_-_NOAA.jpg', h: 'Seconds matter. Get the warning.', s: 'Tornado and severe thunderstorm warnings drawn right on the map.', cta: 'See warnings now' },
-        { tag: 'Live radar', img: 'Supercell7_-_NOAA.jpg', h: 'Radar that keeps up with the storm.', s: 'Velocity, echo tops, rain rate and more.', cta: 'Open DopplerIQ' }
+        { tag: 'Severe weather', img: 'https://dialcheck.io/img/ad-doppler-severe.webp', h: 'Stay aware of severe weather.', s: 'Live radar, tornado warnings and alerts for where you are.', cta: 'Open live radar' },
+        { tag: 'Pro radar', img: 'https://dialcheck.io/img/ad-doppler-pro-radar.webp', h: 'Try a professional weather app.', s: 'Doppler velocity, storm tracks and the radar the pros use.', cta: 'Try DopplerIQ' },
+        { tag: 'Lightning', img: 'https://dialcheck.io/img/ad-doppler-lightning.webp', h: 'Lightning close by? Know first.', s: 'Lightning and storm alerts for the places you care about.', cta: 'Get alerts' },
+        { tag: 'Hail', img: 'https://dialcheck.io/img/ad-doppler-hail.webp', h: 'Hail on the way?', s: 'See hail cores on live radar before they reach you.', cta: 'Check the radar' },
+        { tag: 'Wildfire', img: 'https://dialcheck.io/img/ad-doppler-wildfire.webp', h: 'Fires and smoke, on one map.', s: 'Track wildfires, smoke and air quality live.', cta: 'See the map' },
+        { tag: 'Hurricanes', img: 'https://dialcheck.io/img/ad-doppler-hurricane.webp', h: 'Hurricane season? Be ready.', s: 'Live cones, tracks and spaghetti models in one app.', cta: 'Track storms' },
+        { tag: 'Tornado warnings', img: 'https://dialcheck.io/img/ad-doppler-tornado.webp', h: 'Seconds matter. Get the warning.', s: 'Tornado and severe thunderstorm warnings drawn right on the map.', cta: 'See warnings now' },
+        { tag: 'Live radar', img: 'https://dialcheck.io/img/ad-doppler-live-radar.webp', h: 'Radar that keeps up with the storm.', s: 'Velocity, echo tops, rain rate and more.', cta: 'Open DopplerIQ' }
       ]
     },
     claimsheet: {
