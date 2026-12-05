@@ -232,6 +232,36 @@
     "id": "claimsheet-20b",
     "image": "https://claimsheet.io/ads/fb/claimsheet-20b.jpg",
     "headline": "Hope for the best. List it anyway."
+   },
+   {
+    "id": "holiday-tree",
+    "image": "https://claimsheet.io/ads/fb/holiday-tree.jpg",
+    "headline": "A dry tree can go up in seconds.",
+    "caption": 23
+   },
+   {
+    "id": "holiday-turkey",
+    "image": "https://claimsheet.io/ads/fb/holiday-turkey.jpg",
+    "headline": "Frying a turkey? List your garage first.",
+    "caption": 24
+   },
+   {
+    "id": "holiday-lights",
+    "image": "https://claimsheet.io/ads/fb/holiday-lights.jpg",
+    "headline": "One bad strand. One whole room.",
+    "caption": 25
+   },
+   {
+    "id": "holiday-smoke",
+    "image": "https://claimsheet.io/ads/fb/holiday-smoke.jpg",
+    "headline": "Smoke goes further than the kitchen.",
+    "caption": 26
+   },
+   {
+    "id": "holiday-gifts",
+    "image": "https://claimsheet.io/ads/fb/holiday-gifts.jpg",
+    "headline": "Gifts count on your claim too.",
+    "caption": 27
    }
   ],
   "captions": [
@@ -257,7 +287,19 @@
    "Electronics, furniture, appliances, jewelry. Start with the big stuff and fill in the rest over time.",
    "Storm season is coming back around. Get your home inventory done while the sky is clear.",
    "Already had a loss? It's not too late. ClaimSheet helps you build your list after the fact, room by room.",
-   "Share this with someone who just bought their first home. They'll thank you later."
+   "Share this with someone who just bought their first home. They'll thank you later.",
+   "Christmas tree fires don't happen often, but when they do, they spread fast. Keep your tree watered and away from heaters, and have a list of what's in the room. ClaimSheet walks you through it one room at a time.",
+   "Frying a turkey this year? Do it outside, well away from the house, the garage and any wooden deck, and thaw the bird all the way first. Then take 20 minutes and list what's in your garage.",
+   "Check your Christmas lights for frayed wires before you hang them, and don't chain too many strands together. If the worst happens, a saved home inventory makes the claim a lot easier.",
+   "A kitchen fire doesn't have to burn the house down to ruin things. Smoke gets into curtains, couches, clothes and everything in the next room. Know what you own before it happens.",
+   "Gifts under the tree are part of your home's contents too. Snap a photo of the big ones and add them to your ClaimSheet list."
+  ],
+  "first": [
+   "holiday-tree",
+   "holiday-turkey",
+   "holiday-lights",
+   "holiday-smoke",
+   "holiday-gifts"
   ]
  },
  "doppleriq": {

@@ -59,16 +59,23 @@ export function randomPostFor(brand: Brand, k: number) {
   return { id: img.id, image: img.image, message: `${caption}\n\n${d.link}` }
 }
 
-export function postFor(brand: Brand, n: number) {
+export function postFor(brand: Brand, n: number, f = Infinity) {
   const d = data[brand]
+  // "first" images (e.g. holiday posts) go out before the regular rotation picks back up.
+  const first = (d.first || []).map((id) => d.images.find((i) => i.id === id)).filter(Boolean) as typeof d.images
+  if (f < first.length) {
+    const img = first[f]
+    const caption = d.captions[img.caption ?? n % d.captions.length]
+    return { id: img.id, image: img.image, message: `${caption}\n\n${d.link}`, first: true }
+  }
   const img = d.images[n % d.images.length]
   const lap = Math.floor(n / d.images.length)
-  const caption = d.captions[(n + lap * 5) % d.captions.length]
+  const caption = d.captions[img.caption ?? (n + lap * 5) % d.captions.length]
   return { id: img.id, image: img.image, message: `${caption}\n\n${d.link}` }
 }
 export const poolSizes = () => Object.fromEntries(BRANDS.map((b) => [b, data[b].images.length]))
 
-type BrandState = { count: number; lastAt?: number; lastKey?: string; lastId?: string; k?: number }
+type BrandState = { count: number; f?: number; lastAt?: number; lastKey?: string; lastId?: string; k?: number }
 type PostState = { brands: Partial<Record<Brand, BrandState>>; log: string[] }
 const store = () => getStore({ name: "storm-ads", consistency: "strong" })
 export async function postState(): Promise<PostState> {
@@ -98,7 +105,7 @@ async function postOne(brand: Brand, bs: BrandState, now: number, k?: number) {
     if (!found) return `${data[brand].name}: skipped, no Page ID in Netlify and the Facebook token can't see a Page by that name.`
     page = found.id; access_token = found.access_token
   }
-  const p = k === undefined ? postFor(brand, bs.count) : randomPostFor(brand, k)
+  const p: { id: string; image: string; message: string; first?: boolean } = k === undefined ? postFor(brand, bs.count, bs.f ?? 0) : randomPostFor(brand, k)
   if (!access_token) access_token = (await graph(page, { fields: "access_token" }, "GET")).access_token
   if (!access_token) throw new Error(`${data[brand].name}: no Page token. The token needs pages_manage_posts for this Page.`)
   const r = await fetch(`https://graph.facebook.com/${process.env.META_API_VERSION || "v25.0"}/${page}/photos`, {
@@ -106,7 +113,9 @@ async function postOne(brand: Brand, bs: BrandState, now: number, k?: number) {
   })
   const j: any = await r.json()
   if (j.error) throw new Error(`${data[brand].name}: ${j.error.error_user_msg || j.error.message}`)
-  bs.count++; bs.lastAt = now; bs.lastId = p.id
+  if (p.first) bs.f = (bs.f ?? 0) + 1
+  else bs.count++
+  bs.lastAt = now; bs.lastId = p.id
   return `${data[brand].name}: posted ${p.id} on Page ${page} (${j.post_id || j.id})`
 }
 
